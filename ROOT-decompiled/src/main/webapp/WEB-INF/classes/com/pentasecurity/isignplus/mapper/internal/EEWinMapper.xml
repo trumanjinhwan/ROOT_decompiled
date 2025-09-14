@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.pentasecurity.isignplus.eewin.internal.EEWinMapper">
+    
+    <select id="findEnableEEWinAuthenticationList"
+            resultType="com.pentasecurity.isignplus.eewin.model.EEWinAuthenticationInfo">
+        select 
+            authentication_id as authenticationId,
+            authentication_type as authenticationType
+        from 
+            isign_ee_win_authentication_info
+        where 
+            enable = 1
+    </select>
+    
+    <select id="findEnableEEWinAuthentication" parameterType="Long"
+            resultType="com.pentasecurity.isignplus.eewin.model.EEWinAuthenticationInfo">
+        select 
+            authentication_id as authenticationId,
+            authentication_type as authenticationType
+        from 
+            isign_ee_win_authentication_info
+        where 
+            enable = 1
+        and
+            authentication_id = #{authenticationId}
+    </select>
+        
+    <select id="findEEWinInfo" parameterType="String"
+            resultType="com.pentasecurity.isignplus.eewin.model.EEWinInfo">
+        select 
+            ee_win_id as eeWinId,
+            client_ip as clientIP,
+            version,
+            last_login_user_id as lastLoginUserId,
+            last_login_dttm as lastLoginDttm,
+            create_dttm as createDttm
+        from 
+            isign_ee_win_info
+        where 
+            ee_win_id = #{eeWinId}
+    </select>
+    
+    <select id="findEEWinInfoAllCount" resultType="int">
+        select 
+            count(*)
+        from 
+            isign_ee_win_info
+    </select>
+    
+    <insert id="insertEEWinInfo" parameterType="com.pentasecurity.isignplus.eewin.model.EEWinInfo">
+        insert into isign_ee_win_info (
+            ee_win_id,
+            client_ip,
+            version,
+            create_dttm
+        ) values (
+            #{eeWinId},
+            #{clientIP},
+            #{version},
+            now(3)
+        )
+    </insert>
+    
+    <update id="updateEEWinVersionInfo" parameterType="com.pentasecurity.isignplus.eewin.model.EEWinInfo">
+        UPDATE 
+            isign_ee_win_info
+        SET
+            client_ip = #{clientIP} 
+            , version = #{version} 
+        WHERE
+            ee_win_id = #{eeWinId}
+    </update>
+    
+    <update id="updateEEWinLoginInfo" parameterType="com.pentasecurity.isignplus.eewin.model.EEWinInfo">
+        UPDATE 
+            isign_ee_win_info
+        SET
+            client_ip = #{clientIP} 
+            , last_login_user_id = #{lastLoginUserId} 
+            , last_login_dttm = #{lastLoginDttm} 
+        WHERE
+            ee_win_id = #{eeWinId}
+    </update>
+    
+    <delete id="deleteEEWinInfo" parameterType="String">
+        delete from isign_ee_win_info
+        where ee_win_id = #{eeWinId}
+    </delete>
+    
+</mapper>

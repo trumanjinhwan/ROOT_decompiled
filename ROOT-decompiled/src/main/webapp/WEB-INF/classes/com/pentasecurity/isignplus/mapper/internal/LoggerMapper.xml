@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.pentasecurity.isignplus.logger.internal.LoggerMapper">
+
+	<insert id="insertUserLog"
+			parameterType="com.pentasecurity.isignplus.core.logger.model.UserLogDataVO"
+			useGeneratedKeys="true"
+			keyProperty="logNo">
+		INSERT INTO isign_log_user (dttm, user_id, user_name, agent_service_id, user_ip, log_code, log_type, detail, hmac)
+		VALUES (#{dttm}, #{userId}, #{userName}, #{agentServiceId}, #{userIp}, #{logCode}, #{logType}, #{detail}, #{hmac})
+	</insert>
+
+	<insert id="insertManagerLog"
+			parameterType="com.pentasecurity.isignplus.core.logger.model.ManagerLogDataVO"
+			useGeneratedKeys="true"
+			keyProperty="logNo">
+		INSERT INTO acc_log_manager (dttm, admin_id, admin_name, user_ip, log_code, log_type, detail, hmac)
+		VALUES (#{dttm}, #{adminId}, #{adminName}, #{userIp}, #{logCode}, #{logType}, #{detail}, #{hmac})
+	</insert>
+
+	<insert id="insertEEWinLog"
+			parameterType="com.pentasecurity.isignplus.core.logger.model.EEWinLogDataVO"
+			useGeneratedKeys="true"
+			keyProperty="logNo">
+		INSERT INTO isign_log_ee_win (dttm, ee_win_id, client_ip, log_code, log_type, detail, hmac)
+		VALUES (#{dttm}, #{eeWinId}, #{clientIp}, #{logCode}, #{logType}, #{detail}, #{hmac})
+	</insert>
+
+	<select id="findLastLoginDateList" resultType="string" parameterType="string">
+		select
+			date_format(dttm, '%Y-%m-%d %H:%i:%s') as LastLoginDate
+		from
+			isign_log_user
+		where
+			log_code = 102300
+		  and
+			user_id = #{userId}
+		order by
+			log_no desc
+			limit 2
+	</select>
+
+</mapper>

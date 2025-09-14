@@ -1,0 +1,252 @@
+<!doctype html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+    xmlns:th="http://www.thymeleaf.org">
+<head>
+<div th:if="${usePki}" th:include="authentication/pki/pkiHeader :: head_script"></div>
+<div th:replace="include/head :: head"></div>
+<title>ISign+</title>
+</head>
+<body class="hold-transition skin-blue layout-top-nav">
+    <div class="wrapper">
+
+        <header class="main-header">
+            <nav class="navbar navbar-static-top">
+                <div class="container">
+                    <div class="navbar-header">
+                        <a href="/user/registauthentication/registAuthentication.html" class="navbar-brand"><font
+                            size="5" face="tahoma">ISign<b>+</b></font></a>
+                    </div>
+                </div>
+            </nav>
+        </header>
+
+        <div class="content-wrapper" style="min-height: 900px">
+            <div class="container">
+                <!-- Content Header (Page header) -->
+
+                <!-- Main content -->
+                <section class="content">
+                    <div class="box box-default">
+                        <div class="box-header with-border">
+                            <h3 class="box-title" th:utext="#{인증수단등록_인증수단관리}">인증 수단 관리</h3>
+                            <input type="hidden" th:value="${databaseMode}" id="databaseMode">
+                            <input type="hidden" th:value="${pkiRegisterPageUrl}" id="pkiRegisterPageUrl">
+                        </div>
+                        <div class="box-body">
+                            <div class="row">
+                                <!-- /.col -->
+                                <div class="col-md-4 col-sm-6 col-xs-12" th:if="${useOtp}">
+                                    <div class="info-box" style="height: 100px;">
+                                        <span class="info-box-icon" style="background-color: #ffffff !important;">
+                                            <img src="/resources/img/icon_otp.png" alt="OTP">
+                                        </span>
+                                        <div class="info-box-content">
+                                            <button type="button" class="btn btn-default ad-click-event" id="btn-insert-otp"><span th:utext="#{인증수단등록_OTP등록}">OTP 등록</span></button>
+                                        </div>
+                                        <!-- /.info-box-content -->
+                                    </div>
+                                    <!-- /.info-box -->
+                                </div>
+                                <!-- /.col -->
+                                <div class="col-md-4 col-sm-6 col-xs-12" th:if="${usePki}">
+                                    <div class="info-box" style="height: 100px;">
+                                        <span class="info-box-icon" style="background-color: #ffffff !important;">
+                                            <img src="/resources/img/icon_cert.png" alt="PKI">
+                                        </span>
+                                        <div class="info-box-content">
+                                            <button type="button" class="btn btn-default ad-click-event" id="btn-insert-pki"><span th:utext="#{인증수단등록_PKI등록}">PKI 등록</span></button>
+                                        </div>
+                                        <!-- /.info-box-content -->
+                                    </div>
+                                    <!-- /.info-box -->
+                                </div>
+                                <!-- /.col -->
+                                <div class="col-md-4 col-sm-6 col-xs-12" th:if="${useUaf}">
+                                    <div class="info-box" style="height: 100px;">
+                                        <span class="info-box-icon" style="background-color: #ffffff !important;">
+                                            <img src="/resources/img/icon_fido_UAF.png" alt="FIDO UAF">
+                                        </span>
+                                        <input type="hidden" th:value="${uafUserStatus}" id=uafUserStatus name="uafUserStatus">
+                                        <div class="info-box-content">
+                                            <button type="button" class="btn btn-default ad-click-event" id="btn-insert-uaf"><span th:utext="#{인증수단등록_FIDO_UAF_등록}">FIDO UAF 등록</span></button>
+                                        </div>
+                                        <!-- /.info-box-content -->
+                                    </div>
+                                    <!-- /.info-box -->
+                                </div>
+                                <!-- /.col -->
+                            </div>
+                            <!-- /.row -->
+                        </div>
+                        <!-- /.box-body -->
+                    </div>
+                    
+                </section>
+                <!-- /.content -->
+            </div>
+            <!-- /.container -->
+        </div>
+        <!-- /.content-wrapper -->
+
+        <footer class="main-footer" th:fragment="nav-footer">
+            <strong>Copyright © 2016 <span style="color: #0087FF;">Penta
+                    Security Systems Inc.</span></strong> <strong style="float: right;"> </strong>
+        </footer>
+    </div>
+    
+    <!-- verify password -->
+    <div class="modal fade" tabindex="-1" role="dialog" id="verify-pw-modal">
+        <div class="modal-dialog" style="width:400px">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                    <h4 class="modal-title" data-role="title" id="verify-pw-modal-title"></h4>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-xs-12">
+                            <div class="form-group">
+                                <label class="control-label" th:utext="#{인증수단등록_아이디}">아이디</label>
+                                <div>
+                                    <input type="text" class="form-control" name="userId" id="userId"> 
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="control-label" th:utext="#{인증수단등록_비밀번호}">비밀번호</label>
+                                <div>
+                                    <input type="password" class="form-control" name="userPw" id="userPw">    
+                                    <input type="hidden" name="verifyNext" id="verifyNext">    
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-default" data-dismiss="modal" th:utext="#{인증수단등록_취소}">취소</button>
+                    <button type="button" class="btn btn-primary" id="btn-verify-pw" th:utext="#{인증수단등록_비밀번호찾기_확인}">확인</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- change otp modal -->
+    <div class="modal fade" tabindex="-1" role="dialog" id="insert-otp-modal">
+        <div class="modal-dialog" style="width:400px">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close" id="temp-otp-modal-small-close"><span aria-hidden="true">&times;</span></button>
+                    <h4 class="modal-title" data-role="title" th:utext="#{인증수단등록_OTP등록}"></h4>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-xs-12">
+                            <div class="form-group">
+                                   <label class="control-label text-red" id="regist-otp-step"></label>
+                            </div>
+                            <div class="form-group has-feedback">
+                                <input type="text" class="form-control" th:placeholder="#{인증수단등록_OTP등록_일련번호}" id="serverKey" name="serverKey" disabled="disabled">
+                                <input type="hidden" id="otpTestFlag" name="otpTestFlag">
+                                <span class="glyphicon glyphicon-user form-control-feedback"></span>
+                            </div>
+                            <div class="form-group has-feedback">
+                                <input type="text" class="form-control" th:placeholder="#{인증수단등록_OTP등록_모바일등록번호}" id="clientKey" name="clientKey" maxlength="6">
+                                <span class="glyphicon glyphicon-user form-control-feedback"></span>
+                            </div>
+                            
+                            <div class="form-group has-feedback" id="div-otp-test">
+                                <input type="password" class="form-control" th:placeholder="#{인증수단등록_OTP등록_OTP번호}" id="testOtpNumber" name="testOtpNumber" maxlength="8">
+                                <span class="glyphicon glyphicon-lock form-control-feedback"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-default" data-dismiss="modal" th:utext="#{인증수단등록_취소}">취소</button>
+                    <button type="button" class="btn btn-info" id="btn-verify-otp"><span th:utext="#{인증수단등록_OTP등록_테스트}"></span></button>
+                    <button type="button" class="btn btn-primary" id="btn-regist-otp"><span th:utext="#{인증수단등록_OTP등록_등록}"></span></button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- regist device modal -->
+    <div class="modal fade" tabindex="-1" role="dialog" id="regist-device-modal">
+        <div class="modal-dialog" style="width:400px">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                    <h4 class="modal-title" data-role="title" th:utext="#{인증수단등록_UAF_device등록_타이틀}">UAF 단말기 등록</h4>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-xs-12">
+                            <div class="form-group">
+                                <span th:utext="#{인증수단등록_UAF_device등록_설명}"></span>
+                            </div>
+                            <div class="form-group">
+                                <label class="control-label" th:utext="#{인증수단등록_UAF_device등록_인증코드}">인증 코드</label>
+                                <div>
+                                    <input type="text" class="form-control" name="authCode" id="authCode" disabled="disabled">  
+                                </div>
+                            </div>
+                            <div class="form-group" id="divQrCode" style="display: none;">
+                                <label class="control-label" th:utext="#{인증수단등록_UAF_device등록_QR코드}">QR Code</label>
+                                <div style=>
+                                    <p><img border="1px" id="qrCode" style="margin-left:100px;" /></p>
+                                </div>
+                            </div>
+                            <div class="form-group" id="divUrl" style="display: none;">
+                                <label class="control-label" th:utext="#{인증수단등록_UAF_등록_device등록_url}">서버 URI</label>
+                                <div>
+                                    <input type="text" class="form-control" name="url" id="url" disabled="disabled">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary" id="btn-device-complete" th:utext="#{인증수단등록_UAF_device등록_완료}">UAF 등록 완료</button>
+                    <button type="button" class="btn btn-default" data-dismiss="modal" th:utext="#{인증수단등록_UAF_device등록_닫기}">닫기</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- regist uaf modal -->
+    <div class="modal fade" tabindex="-1" role="dialog" id="regist-uaf-modal">
+        <div class="modal-dialog" style="width:400px">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                    <h4 class="modal-title" data-role="title" th:utext="#{인증수단등록_UAF_UAF등록_타이틀}">UAF 등록</h4>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-xs-12">
+                            <div class="form-group">
+                                <span th:utext="#{인증수단등록_UAF_UAF등록_설명1}"></span>
+                            </div>
+                        </div>
+                        <div class="col-xs-12">
+                            <div class="form-group">
+                                <span th:utext="#{인증수단등록_UAF_UAF등록_설명2}"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-success" id="btn-uaf-repush" th:utext="#{인증수단등록_UAF_UAF등록_알림재전송}">알림 재전송</button>
+                    <button type="button" class="btn btn-primary" id="btn-uaf-complete" th:utext="#{인증수단등록_UAF_UAF등록_완료}">UAF 등록 완료</button>
+                    <button type="button" class="btn btn-default" data-dismiss="modal" th:utext="#{인증수단등록_UAF_UAF등록_닫기}">닫기</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+<div th:replace="include/jslib :: jslibs"></div>
+<script th:src="@{/resources/js/user/registAuthentication.js}"></script>
+
+<div th:include="authentication/pki/pkiPopup :: pkiPopup"></div>
+<input type="hidden" id="whiteList" th:value="${whiteList}">
+</body>
+</html>

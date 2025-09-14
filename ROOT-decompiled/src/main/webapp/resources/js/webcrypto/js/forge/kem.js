@@ -1,0 +1,10 @@
+/**
+ * Javascript implementation of RSA-KEM.
+ *
+ * @author Lautaro Cozzani Rodriguez
+ * @author Dave Longley
+ *
+ * Copyright (c) 2014 Lautaro Cozzani <lautaro.cozzani@scytl.com>
+ * Copyright (c) 2014 Digital Bazaar, Inc.
+ */
+!function(){function i(c){c.kem=c.kem||{};var u=c.jsbn.BigInteger;function n(e,u,a,l){e.generate=function(e,t){for(var n=new c.util.ByteBuffer,r=Math.ceil(t/l)+a,i=new c.util.ByteBuffer,f=a;f<r;++f){i.putInt32(f),u.start(),u.update(e+i.getBytes());var o=u.digest();n.putBytes(o.getBytes(l))}return n.truncate(n.length()-t),n.getBytes()}}c.kem.rsa={},c.kem.rsa.create=function(f,e){var o=(e=e||{}).prng||c.random,t={encrypt:function(e,t){for(var n,r=Math.ceil(e.n.bitLength()/8);(n=new u(c.util.bytesToHex(o.getBytesSync(r)),16).mod(e.n)).equals(u.ZERO););var i=r-(n=c.util.hexToBytes(n.toString(16))).length;return 0<i&&(n=c.util.fillString(String.fromCharCode(0),i)+n),{encapsulation:e.encrypt(n,"NONE"),key:f.generate(n,t)}},decrypt:function(e,t,n){var r=e.decrypt(t,"NONE");return f.generate(r,n)}};return t},c.kem.kdf1=function(e,t){n(this,e,0,t||e.digestLength)},c.kem.kdf2=function(e,t){n(this,e,1,t||e.digestLength)}}var f,o="kem";if("function"!=typeof define){if("object"!=typeof module||!module.exports)return"undefined"==typeof forge&&(forge={}),i(forge);var n=!0;define=function(e,t){t(require,module)}}var r=define;define=function(e,t){return f="string"==typeof e?t.slice(2):e.slice(2),n?(delete define,r.apply(null,Array.prototype.slice.call(arguments,0))):(define=r,define.apply(null,Array.prototype.slice.call(arguments,0)))},define(["require","module","./util","./random","./jsbn"],function(){(function(r,e){e.exports=function(e){var t=f.map(function(e){return r(e)}).concat(i);if((e=e||{}).defined=e.defined||{},e.defined[o])return e[o];e.defined[o]=!0;for(var n=0;n<t.length;++n)t[n](e);return e[o]}}).apply(null,Array.prototype.slice.call(arguments,0))})}();

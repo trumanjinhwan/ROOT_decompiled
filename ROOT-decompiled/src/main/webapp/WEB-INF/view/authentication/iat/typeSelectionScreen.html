@@ -1,0 +1,20 @@
+<!doctype html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta http-equiv="x-ua-compatible" content="IE=edge" charset="UTF-8">
+</head>
+<body>
+
+<form id="form-send" th:action="${returnUrl}" method="post">
+    <input type="hidden" id="userId" name="userId" th:value="${userId}">
+    <input type="hidden" id="agentId" name="agentId" th:value="${agentId}">
+    <input type="hidden" id="authenticationList" name="authenticationList">
+</form>
+
+<div th:replace="include/jslib :: jslibs"></div>
+<script th:inline="javascript">
+    var modelAuthenticationList = [[${authenticationList}]];
+</script>
+<script th:src="@{/resources/js/authentication/iat/typeSelectionScreen.js}"></script>
+</body>
+</html>

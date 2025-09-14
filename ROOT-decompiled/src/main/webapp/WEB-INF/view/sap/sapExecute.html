@@ -1,0 +1,47 @@
+<!doctype html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.w3.org/1999/xhtml">
+<head>
+    <div th:include="authentication/pki/pkiHeader :: head_script"></div>
+    <div th:replace="include/head :: head"></div>
+    <meta http-equiv="x-ua-compatible" content="IE=edge" charset="UTF-8">
+</head>
+<body>
+<div class="box-body">
+    <form id="sapAccount-list-form">
+        <div class="container">
+            <h3 class="box-title" th:utext="#{SAP_아이디_목록}">사용자 목록</h3>
+            <table id="sapAccount-list-table" class="table table-bordered table-hover">
+                    <thead>
+                    <tr>
+                        <th>#</th>
+                        <th th:utext="#{SAP_아이디_NO.}">Item Name</th>
+                        <th th:utext="#{SAP_아이디}">Item Name</th>
+                        <input type="hidden" id="command" name="command" th:value="${command}">
+                        <input type="hidden" id="secureToken" name="secureToken" th:value="${secureToken}">
+                        <input type="hidden" id="secureSessionId" name="secureSessionId" th:value="${secureSessionId}">
+                    </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+
+            <div class="button-group" style="float: right;">
+                <button class="btn btn-primary" id="btn-select-sapId" type="button"><span>선택</span></button>
+                </div>
+        </div>
+    </form>
+</div>
+<form id="formSend" method="post">
+    <input type="hidden" id="systemId" name="systemId" th:value="${systemId}">
+    <input type="hidden" id="ssoLogged" name="ssoLogged" th:value="${ssoLogged}">
+</form>
+<input type="hidden" id="whiteList" th:value="${whiteList}">
+
+<div th:replace="include/jslib :: jslibs"></div>
+<div th:include="authentication/pki/pkiPopup :: pkiPopup"></div>
+<div layout:fragment="content-js">
+    <script th:src="@{/resources/js/sap/sapExecute.js}"></script>
+</div>
+
+</body>
+</html>

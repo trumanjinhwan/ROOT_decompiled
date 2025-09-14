@@ -1,0 +1,61 @@
+<!doctype html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <div th:replace="include/head :: head"></div>
+  <title>ISign+ OAuth 2.0 Response</title>
+</head>
+<body class="hold-transition login-page">
+<div class="login-box" style="width:360px;">
+  <div class="login-logo"><a href="/login.html">ISign +</a></div>
+  <div class="login-box-body" id="register-otp">
+    <p class="login-box-msg" id="otp_step">OAuth 회원가입</p>
+    <form id="form-register">
+
+
+<!--      <p th:utext="${oAuthResponse.site}"></p>-->
+<!--      <div class="row">-->
+<!--        <p th:utext="${oAuthResponse.name}"></p>-->
+<!--      </div>-->
+
+      <div id="otp-info">
+        <input type="hidden" id="resultCode" name="resultCode" value="000000">
+        <input type="hidden" id="sessionUserId" name="sessionUserId" value="test">
+        <input type="hidden" id="secureToken" name="secureToken" th:value="${secureToken}">
+        <input type="hidden" id="id" name="id" th:value="${oAuthResponse.id}">
+        <input type="hidden" id="site" name="site" th:value="${oAuthResponse.site}">
+
+        <div class="form-group has-feedback">
+          <input type="text" class="form-control" th:value="${oAuthResponse.email}" id="email" name="email" readonly>
+          <span class="glyphicon glyphicon-user form-control-feedback"></span>
+        </div>
+
+        <div class="form-group has-feedback">
+          <input type="text" class="form-control" th:value="${oAuthResponse.name}" id="name" name="name" readonly>
+          <span class="glyphicon glyphicon-user form-control-feedback"></span>
+        </div>
+
+<!--        <div class="form-group has-feedback">-->
+<!--          <input type="password" class="form-control" id="password" name="password" placeholder="비밀번호 입력">-->
+<!--          <i class="glyphicon glyphicon-eye-open form-control-feedback" style="pointer-events: initial;" id="visible-password"></i>-->
+<!--        </div>-->
+
+<!--        <div class="form-group has-feedback">-->
+<!--          <input type="password" class="form-control" id="re-password" name="password" placeholder="비밀번호 재입력">-->
+<!--          <i class="glyphicon glyphicon-eye-open form-control-feedback" style="pointer-events: initial;" id="visible-re-password"></i>-->
+<!--        </div>-->
+
+        <div class="row" id="div_btn-test" >
+          <div class="col-xs-8">
+          </div>
+          <div class="col-xs-4">
+            <button type="button" id="btn-Regist" class="btn btn-info btn-block btn-flat">회원가입</button>
+          </div>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+<div th:replace="include/jslib :: jslibs"></div>
+<script th:src="@{/resources/js/authentication/oauth/oauthLogin.js}"></script>
+</body>
+</html>

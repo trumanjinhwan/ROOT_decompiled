@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head th:replace="include/iat/head :: head"></head>
+<!-- 헤더 영역  -->
+<header th:replace="include/iat/header :: header"></header>
+
+<!-- 컨텐츠 영역(헤더,푸터 제외한 전체)  -->
+<main>
+    <input type="hidden" id="agentId" name="agentId" th:value="${agentId}">
+    <input type="hidden" id="userId" name="userId" th:value="${userId}">
+    <!-- UI Area  -->
+    <div class="mainBox trans">
+        <!-- 원형 심볼  -->
+        <div class="circle-symbol"></div>
+
+        <!-- UI title -->
+        <h1 class="title" th:title="#{비밀번호분실_타이틀}">비밀번호 분실</h1>
+
+        <!-- Container left, right box -->
+        <div class="content-container">
+            <!-- Left Block -->
+            <section class="leftBox">
+                <!-- 보안질문 선택  -->
+                <div class="custom__select mb5">
+                    <select id="question" name="question" >
+                        <option value="" th:utext="#{보안질문답_질문_선택}"></option>
+                        <option value="Q1" th:utext="#{사용자포털_비밀번호찾기_Q1}"></option>
+                        <option value="Q2" th:utext="#{사용자포털_비밀번호찾기_Q2}"></option>
+                        <option value="Q3" th:utext="#{사용자포털_비밀번호찾기_Q3}"></option>
+                        <option value="Q4" th:utext="#{사용자포털_비밀번호찾기_Q4}"></option>
+                        <option value="Q5" th:utext="#{사용자포털_비밀번호찾기_Q5}"></option>
+                        <option value="Q6" th:utext="#{사용자포털_비밀번호찾기_Q6}"></option>
+                        <option value="Q7" th:utext="#{사용자포털_비밀번호찾기_Q7}"></option>
+                        <option value="Q8" th:utext="#{사용자포털_비밀번호찾기_Q8}"></option>
+                        <option value="Q9" th:utext="#{사용자포털_비밀번호찾기_Q9}"></option>
+                        <option value="Q10" th:utext="#{사용자포털_비밀번호찾기_Q10}"></option>
+                    </select>
+                    <span class="custom__arrow"></span>
+                </div>
+
+                <!-- 답변 입력  -->
+                <div class="relative mb20">
+                    <input type="text" class="form-control" th:placeholder="#{보안질문답_답변}" id="answer"name="answer">
+                </div>
+
+                <div class="flex-h">
+                    <!-- 초기 화면 버튼  -->
+                    <input type="button"  id="btn-cancel" th:value="#{보안질문답_취소_버튼}" value="취소" class="btn btn-clr-bluegray flex-item-width2 mt213 wall"/>
+                    <input type="button" id="btn-continue" th:value="#{보안질문답_계속_버튼}" value="계속" class="btn flex-item-width2 mt213 wall"/>
+                </div>
+            </section>
+
+            <!-- Right Block -->
+            <section class="rightBox match-height">
+                <div class="msgBlock">
+                    <span class="rect-dot">&#9608;</span>
+                    <p th:utext="#{비밀번호찾기_가이드2}"></p>
+                    <!--                    <p>보안 질문을 선택 후 답변해 주시기 바랍니다.</p>-->
+                </div>
+            </section>
+        </div>
+    </div>
+</main>
+
+<!-- 푸터 copyright 영역  -->
+<footer th:replace="include/iat/footer :: footer"></footer>
+<div th:replace="include/jslib :: jslibs"></div>
+<script th:src="@{/resources/js/password/securityQna.js}"></script>
+</body>
+</html>

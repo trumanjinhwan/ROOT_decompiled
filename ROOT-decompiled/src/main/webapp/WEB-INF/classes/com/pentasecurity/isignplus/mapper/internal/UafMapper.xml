@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.pentasecurity.isignplus.uaf.internal.UafMapper">
+
+    <select id="countUafPushCodeListByCode" parameterType="String" 
+        resultType="int">
+        SELECT
+            count(request_id)
+        FROM
+            isign_uaf_push_code
+        WHERE            
+            code = #{code}
+    </select>
+
+    <insert id="insertUafPushCode" parameterType="com.pentasecurity.isignplus.uaf.model.UafPushCodeVO">
+        INSERT INTO isign_uaf_push_code (
+            request_id,
+            user_id,
+            code,
+            create_dttm
+        ) VALUES (
+            #{requestId},
+            #{userId},
+            #{code},
+            now()
+        )
+    </insert>
+    
+    <delete id="deleteDummyUafPushCode">
+        DELETE FROM 
+            isign_uaf_push_code
+        WHERE
+            DATE_ADD(create_dttm, INTERVAL 5 MINUTE) <![CDATA[ < ]]> now()
+    </delete>
+    
+    
+    <delete id="removeFidoInfo" parameterType="String">
+        DELETE FROM
+            uaf_key
+        WHERE
+            username = #{userId}
+    </delete>
+
+    <delete id="removeUafDevice" parameterType="String">
+        DELETE FROM
+            uaf_user
+        WHERE
+            username = #{userId}
+    </delete>
+
+</mapper>

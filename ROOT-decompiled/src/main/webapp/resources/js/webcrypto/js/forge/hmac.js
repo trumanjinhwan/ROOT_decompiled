@@ -1,0 +1,10 @@
+/**
+ * Hash-based Message Authentication Code implementation. Requires a message
+ * digest object that can be obtained, for example, from forge.md.sha1 or
+ * forge.md.md5.
+ *
+ * @author Dave Longley
+ *
+ * Copyright (c) 2010-2012 Digital Bazaar, Inc. All rights reserved.
+ */
+!function(){function i(a){(a.hmac=a.hmac||{}).create=function(){var f=null,u=null,l=null,o=null,e={start:function(e,t){if(null!==e)if("string"==typeof e){if(!((e=e.toLowerCase())in a.md.algorithms))throw new Error('Unknown hash algorithm "'+e+'"');u=a.md.algorithms[e].create()}else u=e;if(null===t)t=f;else{if("string"==typeof t)t=a.util.createBuffer(t);else if(a.util.isArray(t)){var r=t;t=a.util.createBuffer();for(var n=0;n<r.length;++n)t.putByte(r[n])}var i=t.length();i>u.blockLength&&(u.start(),u.update(t.bytes()),t=u.digest()),l=a.util.createBuffer(),o=a.util.createBuffer(),i=t.length();for(n=0;n<i;++n){r=t.at(n);l.putByte(54^r),o.putByte(92^r)}if(i<u.blockLength)for(r=u.blockLength-i,n=0;n<r;++n)l.putByte(54),o.putByte(92);f=t,l=l.bytes(),o=o.bytes()}u.start(),u.update(l)},update:function(e){u.update(e)},getMac:function(){var e=u.digest().bytes();return u.start(),u.update(o),u.update(e),u.digest()}};return e.digest=e.getMac,e}}var f,u="hmac";if("function"!=typeof define){if("object"!=typeof module||!module.exports)return"undefined"==typeof forge&&(forge={}),i(forge);var r=!0;define=function(e,t){t(require,module)}}var n=define;define=function(e,t){return f="string"==typeof e?t.slice(2):e.slice(2),r?(delete define,n.apply(null,Array.prototype.slice.call(arguments,0))):(define=n,define.apply(null,Array.prototype.slice.call(arguments,0)))},define(["require","module","./md","./util"],function(){(function(n,e){e.exports=function(e){var t=f.map(function(e){return n(e)}).concat(i);if((e=e||{}).defined=e.defined||{},e.defined[u])return e[u];e.defined[u]=!0;for(var r=0;r<t.length;++r)t[r](e);return e[u]}}).apply(null,Array.prototype.slice.call(arguments,0))})}();

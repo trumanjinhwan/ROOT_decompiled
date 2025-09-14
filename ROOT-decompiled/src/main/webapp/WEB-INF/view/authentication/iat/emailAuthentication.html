@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head th:replace="include/iat/head :: head"></head>
+<!-- 헤더 영역  -->
+<header th:replace="include/iat/header :: header"></header>
+<!-- 컨텐츠 영역(헤더,푸터 제외한 전체)  -->
+<main>
+    <!-- UI Area  -->
+    <div class="mainBox trans">
+        <!-- 원형 심볼  -->
+        <div class="circle-symbol email_auth"></div>
+        <!-- UI title -->
+        <h1 class="title" th:utext="#{IAT2_이메일인증_타이틀}">이메일 인증</h1>
+        <!-- Container left, right box -->
+        <div class="content-container">
+            <!-- Left Block -->
+            <section class="leftBox">
+                <form id="form-login" class="form" >
+                    <!-- 아이디  -->
+                    <div class="relative mb10">
+                        <input type="hidden" id="agentId" name="agentId" th:value="${agentId}">
+                        <input type="hidden" id="requestId" name="requestId" th:value="${requestId}">
+                        <input id="userId" name="userId" type="text" placeholder="ID 입력" th:value="${userId}" readonly />
+                        <img src="/resources/img/iat/icon-user.svg" class="icon-id-pw" alt="user icon" />
+                    </div>
+                    <!-- OTP 번호 입력  -->
+                    <div class="relative mb10">
+                        <input id="authCode" name="authCode" type="text" th:placeholder="#{IAT2_이메일인증_인증번호입력}" placeholder="인증번호 입력" />
+                    </div>
+                </form>
+                    <!-- 인증 버튼  -->
+                    <div class="relative mb85">
+                        <input id="btn-confirm" type="button" th:value="#{IAT2_버튼_인증}"value="인증" class="btn wall" />
+                    </div>
+                    <div>
+                        <!-- 초기 화면 버튼  -->
+                        <input id="btn-exit" type="button" th:value="#{IAT2_버튼_초기화면}" value="초기 화면" class="btn btn-clr-darkgray w50pro mt80" />
+                    </div>
+            </section>
+
+            <!-- Right Block -->
+            <section class="rightBox match-height">
+                <div class="msgBlock">
+                    <div class="msgBlock">
+                        <span class="rect-dot">&#9608;</span>
+                        <p th:utext="#{IAT2_이메일인증_가이드1}">등록된 이메일로 전달된 인증코드를 입력하세요.</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+</main>
+<!-- 푸터 copyright 영역  -->
+<footer th:replace="include/iat/footer :: footer"></footer>
+</body>
+
+<div th:replace="include/jslib :: jslibs"></div>
+<script th:src="@{/resources/js/authentication/iat/emailAuthentication.js}"></script>
+</html>

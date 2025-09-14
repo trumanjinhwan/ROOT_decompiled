@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.pentasecurity.isignplus.pki.internal.PkiMapper">
+
+    <select id="findPkiInfoBySid" parameterType="java.lang.Long" resultType="com.pentasecurity.isignplus.pki.model.PkiInfoVO">
+        SELECT
+           sid,
+           dn,
+           sn
+        FROM
+            isign_pki_info
+        WHERE
+            sid = #{sid}
+    </select>
+    
+    <select id="findPkiInfoById" parameterType="String" resultType="com.pentasecurity.isignplus.pki.model.PkiInfoVO">
+        SELECT
+            p.sid,
+            dn,
+            sn
+        FROM
+            isign_pki_info p,
+            isign_user u
+        WHERE
+            p.SID = u.SID
+        and
+            u.id = #{id}
+    </select>
+    
+    <update id="updatePki" parameterType="com.pentasecurity.isignplus.pki.model.PkiInfoVO">
+       INSERT INTO isign_pki_info (
+                sid, 
+                dn,
+                sn
+        ) VALUES ( 
+            #{sid}, 
+            #{dn}, 
+            #{sn}
+        )
+        ON DUPLICATE KEY
+        UPDATE
+            dn = #{dn},
+            sn = #{sn}
+    </update>
+    
+    <update id="initPkiInfo">
+       INSERT INTO isign_pki_info (
+                sid, 
+                dn,
+                sn
+        ) VALUES ( 
+            #{sid}, 
+            '', 
+            ''
+        )
+        ON DUPLICATE KEY
+        UPDATE
+            dn = '',
+            sn = ''
+    </update>
+    
+    <select id="findCertificateByCertInfo" parameterType="com.pentasecurity.isignplus.pki.model.PkiCertificateVO" resultType="com.pentasecurity.isignplus.pki.model.PkiCertificateVO">
+        SELECT
+            ID,
+            DN,
+            SERIALNUMBER,
+            ISSUERDN,
+            SKID,
+            AKID,
+            NOTAFTER,
+            NOTBEFORE,
+            CERTIFICATE,
+            PID,
+            SERVICE_LOCALE_USE_MODE serviceLocaleUseMode,
+            SERVICE_LOCALE_PROTOCOL serviceLocaleProtocol,
+            SERVICE_LOCALE_IP serviceLocaleIp,
+            SERVICE_LOCALE_PORT serviceLocalePort,
+            SERVICE_LOCALE_PATH serviceLocalePath,
+            OCSP_SIGNATURE_USE_MODE ocspSignatureUseMode
+        FROM
+            ISIGN_CA_CERT
+        WHERE
+            DN = #{issuerDN}
+        <if test='issuerSerialNumber != null and issuerSerialNumber != ""'>
+            AND
+            SERIALNUMBER = #{issuerSerialNumber}
+        </if>
+        <if test='akID != null and akID != ""'>
+            AND
+            SKID = #{akID}
+        </if>
+    </select>
+    
+    <select id="insertCertificateInfo" parameterType="com.pentasecurity.isignplus.pki.model.PkiCertificateVO" >
+        INSERT into ISIGN_CA_CERT(
+            ID,
+            DN,
+            SERIALNUMBER,
+            ISSUERDN,
+            SKID,
+            AKID,
+            NOTAFTER,
+            NOTBEFORE,
+            CERTIFICATE,
+            PID
+            SERVICE_LOCALE_USE_MODE,
+            SERVICE_LOCALE_PROTOCOL,
+            SERVICE_LOCALE_IP,
+            SERVICE_LOCALE_PORT,
+            SERVICE_LOCALE_PATH serviceLocalePath,
+            OCSP_SIGNATURE_USE_MODE)
+        VALUES (
+            #{ID},
+            #{DN},
+            #{serialNumber},
+            #{issuerDN},
+            #{skID},
+            #{akID},
+            #{notAfter},
+            #{notBefore},
+            #{certificate},
+            #{PID}
+            ${serviceLocaleUseMode},
+            #{serviceLocaleProtocol},
+            #{serviceLocaleIp},
+            #{serviceLocalePort},
+            #{serviceLocalePath},
+            #{ocspSignatureUseMode})
+    </select>
+</mapper>

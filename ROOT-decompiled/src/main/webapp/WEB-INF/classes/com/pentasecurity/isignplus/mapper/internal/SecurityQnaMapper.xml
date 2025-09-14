@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.pentasecurity.isignplus.securityqna.internal.SecurityQnaMapper">
+    <select id="findSecurityQnaBySid" resultType="com.pentasecurity.isignplus.securityqna.model.SecurityQnaVO" parameterType="long">
+        SELECT 
+            sid as sid, 
+            question as question, 
+            answer as answer
+        FROM 
+            isign_security_qna 
+        WHERE
+            SID = #{sid}
+    </select>
+
+    <update id="saveSecurityQna" parameterType="com.pentasecurity.isignplus.securityqna.model.SecurityQnaVO">
+        INSERT INTO isign_security_qna (
+            sid,
+            question,
+            answer
+        ) VALUES (
+            #{sid},
+            #{question},
+            #{answer}
+        )
+        ON DUPLICATE KEY
+        UPDATE
+            question = #{question},
+            answer = #{answer}
+    </update>
+</mapper>

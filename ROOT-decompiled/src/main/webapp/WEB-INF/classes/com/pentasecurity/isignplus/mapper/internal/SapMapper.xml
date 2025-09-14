@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.pentasecurity.isignplus.sap.internal.SapMapper">
+
+    <select id="searchServerInfo" resultType="com.pentasecurity.isignplus.sap.model.SapExecuteInfoDTO"
+            parameterType="String">
+        SELECT
+            SID as sid,
+            SYSTEMID as systemId,
+            SYSTEMIP as systemIp,
+            SYSTEMNAME as systemName,
+            CLIENTINFO as clientInfo,
+            LANGUAGE as language,
+            TITLE as title,
+            SYSTEMNUMBER as systemNumber,
+            GROUPNAME as groupName,
+            COMMAND as command,
+            SNCNAME as sncName,
+            MSGSERVERNAME as messageServerName,
+            MSGSERVERPORT as messageServerPort
+        FROM
+            isign_sap_server
+        WHERE
+            SYSTEMID = #{systemId}
+    </select>
+
+    <select id="searchUserMappingSapAccountInfo" resultType="com.pentasecurity.isignplus.sap.model.SapExecuteInfoDTO"
+            parameterType="String">
+        SELECT
+            SID as sid,
+            ID as sapId,
+            PW as sapPassword,
+            CERT as base64EncodedCert,
+            PRIVATEKEY as base64EncodedPrivateKey
+        FROM isign_sap_account
+        WHERE SID IN (SELECT s.SSID
+                        FROM isign_sap_account_usermap as s
+                        INNER JOIN isign_user as u ON s.USID = u.SID
+                        WHERE u.ID = #{ID})
+    </select>
+</mapper>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head th:replace="include/iat/head :: head"></head>
+<!-- 헤더 영역  -->
+<header th:replace="include/iat/header :: header"></header>
+<!-- 컨텐츠 영역(헤더,푸터 제외한 전체)  -->
+    <main>
+        <!-- UI Area  -->
+        <div class="mainBox trans">
+            <!-- 원형 심볼  -->
+            <div class="circle-symbol auth"></div>
+
+            <!-- UI title -->
+            <h1 class="title" th:utext="#{IAT2_인증요청_타이틀}">인증</h1>
+
+            <!-- Container left, right box -->
+            <div class="content-container">
+                <!-- Left Block -->
+                <section class="leftBox">
+                        <!-- 아이디  -->
+                        <div class="relative mb10">
+                            <form id="form-login">
+                                <input type="hidden" id="agentId" name="agentId" th:value="${agentId}">
+                                <input type="hidden" id="authenticationList" name="authenticationList">
+                                <input type="text" id="userId" name="userId" th:value="${userId}" readonly/>
+                                <img src="/resources/img/iat/icon-user.svg" class="icon-id-pw" alt="user icon"/>
+                            </form>
+                        </div>
+                        <!-- 등록 진행하기  -->
+                        <div class="relative mb5">
+                            <input id="btn-auth-request" type="button" th:value="#{IAT2_버튼_인증요청}" value="인증 요청" class="btn wall" />
+                        </div>
+
+                        <!-- 보조인증수단 등록여부 : TRUE -->
+                        <div id="div-email-auth" class="relative mb80 mt30">
+                            <img src="/resources/img/iat/icon-email.png" alt="email 인증" class="icon_email_sm" />
+                            <a class="underline" style="cursor: pointer" th:utext="#{IAT2_버튼_이메일인증}">기기를 가져오지 않았을 경우(이메일 인증)</a>
+                        </div>
+
+                        <div class="flex-h">
+                            <!-- 초기 화면 버튼  -->
+                            <input id="btn-exit" type="button" th:value="#{IAT2_버튼_초기화면}"value="초기 화면" class="btn btn-clr-darkgray flex-item-width mt85" />
+                            <input id="btn-again-device-register" type="button" th:value="#{IAT2_버튼_기기재등록}" value="기기 재등록" class="btn btn-clr-bluegray flex-item-width mt85""/>
+                        </div>
+                </section>
+
+                <section class="rightBox match-height">
+                    <div class="msgBlock">
+                        <span class="rect-dot">&#9608;</span>
+                        <p th:utext="#{IAT2_인증요청_가이드1}">
+                            기기를 가져오지 않았을 경우, 이메일 인증을
+                            진행하시기 바랍니다.
+                        </p>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+<!-- 푸터 copyright 영역  -->
+<footer th:replace="include/iat/footer :: footer"></footer>
+</body>
+<div th:replace="include/jslib :: jslibs"></div>
+<script th:inline="javascript">
+    var modelAuthenticationList = [[${authenticationList}]];
+</script>
+<script th:src="@{/resources/js/authentication/iat/requestAuthentication.js}"></script>
+</html>

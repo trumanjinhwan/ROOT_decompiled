@@ -1,0 +1,14 @@
+{
+    "configurations": [
+        {
+            "type": "java",
+            "name": "Spring Boot-IsignplusSsoV3Application<ROOT2-decompiled>",
+            "request": "launch",
+            "cwd": "${workspaceFolder}",
+            "mainClass": "com.pentasecurity.isignplus.IsignplusSsoV3Application",
+            "projectName": "ROOT2-decompiled",
+            "args": "",
+            "envFile": "${workspaceFolder}/.env"
+        }
+    ]
+}

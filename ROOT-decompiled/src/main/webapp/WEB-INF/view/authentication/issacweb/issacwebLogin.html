@@ -1,0 +1,96 @@
+<!doctype html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">
+    <head th:replace="include/iat/head :: head"></head>
+    <!-- 헤더 영역  -->
+    <header th:replace="include/iat/header :: header"></header>
+    <script type="text/javascript" src="/resources/js/webcrypto/js/forge/forge.js?v=3.0.31.0" charset="UTF-8"></script>
+    <script type="text/javascript" src="/resources/js/webcrypto/js/forge/jsbn.js?v=3.0.31.0" charset="UTF-8"></script>
+    <script type="text/javascript" src="/resources/js/webcrypto/js/forge/util.js?v=3.0.31.0" charset="UTF-8"></script>
+    <script type="text/javascript" src="/resources/js/webcrypto/js/forge/sha1.js?v=3.0.31.0" charset="UTF-8"></script>
+    <script type="text/javascript" src="/resources/js/webcrypto/js/forge/sha256.js?v=3.0.31.0" charset="UTF-8"></script>
+    <script type="text/javascript" src="/resources/js/webcrypto/js/forge/sha512.js?v=3.0.31.0" charset="UTF-8"></script>
+    <script type="text/javascript" src="/resources/js/webcrypto/js/forge/asn1.js?v=3.0.31.0" charset="UTF-8"></script>
+    <script type="text/javascript" src="/resources/js/webcrypto/js/forge/cipher.js?v=3.0.31.0" charset="UTF-8"></script>
+    <script type="text/javascript" src="/resources/js/webcrypto/js/forge/cipherModes.js?v=3.0.31.0"
+            charset="UTF-8"></script>
+    <script type="text/javascript" src="/resources/js/webcrypto/js/forge/seed.js?v=3.0.31.0" charset="UTF-8"></script>
+    <script type="text/javascript" src="/resources/js/webcrypto/js/forge/aes.js?v=3.0.31.0" charset="UTF-8"></script>
+    <script type="text/javascript" src="/resources/js/webcrypto/js/forge/prng.js?v=3.0.31.0" charset="UTF-8"></script>
+    <script type="text/javascript" src="/resources/js/webcrypto/js/forge/random.js?v=3.0.31.0" charset="UTF-8"></script>
+    <script type="text/javascript" src="/resources/js/webcrypto/js/forge/rsa.js?v=3.0.31.0" charset="UTF-8"></script>
+    <script type="text/javascript" src="/resources/js/webcrypto/js/forge/pkcs1.js?v=3.0.31.0" charset="UTF-8"></script>
+    <script type="text/javascript" src="/resources/js/webcrypto/js/forge/oids.js?v=3.0.31.0" charset="UTF-8"></script>
+    <script type="text/javascript" src="/resources/js/webcrypto/js/webcrypto/common/webcrypto.js?v=3.0.31.0"
+            charset="UTF-8"></script>
+    <script type="text/javascript" src="/resources/js/webcrypto/js/webcrypto/common/webcrypto_msg.js?v=3.0.31.0"
+            charset="UTF-8"></script>
+    <script type="text/javascript" src="/resources/js/webcrypto/js/webcrypto/e2e/webcrypto_e2e.js?v=3.0.31.0"
+            charset="UTF-8"></script><!-- 컨텐츠 영역(헤더,푸터 제외한 전체)  -->
+<main>
+    <!-- UI Area  -->
+    <div class="mainBox trans">
+        <!-- 원형 심볼  -->
+        <div class="circle-symbol"></div>
+
+        <!-- UI title -->
+        <h1 class="title">iSIGN+ Single Sign On</h1>
+
+        <!-- Container left, right box -->
+        <div class="content-container">
+            <!-- Left Block -->
+            <section class="leftBox">
+                <form class="form" id="form-login">
+                    <input type="hidden" id="agentId" name="agentId" th:value="${agentId}">
+                    <input type="hidden" id="databaseMode" name="databaseMode" th:value="${databaseMode}">
+                    <input type="hidden" id="issacwebData" name="issacwebData">
+                    <!--                    <div class="alert alert-danger" style="display:none;" id="error-alert">-->
+                    <!-- 아이디  -->
+                    <div class="relative mb10">
+                        <input type="text" id="id"name="id" th:placeholder="#{IAT_ID_입력}"  placeholder="아이디를 입력하세요." />
+                        <img src="/resources/img/iat/icon-user.svg" class="icon-id-pw" alt="user icon"/>
+                    </div>
+                    <!-- 비밀번호  -->
+                    <div class="relative mb5">
+                        <input type="password" id="pw" name="pw" th:placeholder="#{IAT_PW_입력}" placeholder="비밀번호를 입력하세요." />
+                        <img src="/resources/img/iat/icon-pw.svg" class="icon-id-pw" alt="password icon"/>
+                    </div>
+                    <!-- 아이디 저장  -->
+                    <div class="cbx mb20">
+                        <input type="checkbox" id="save-id"/>
+                        <label for="save-id" th:utext="#{아이디저장_라벨}">아이디 저장</label>
+                    </div>
+                    <!-- 로그인 버튼  -->
+                    <input type="button" id="btn-login" th:value="#{ISSACWEB_로그인}" value="로그인" class="btn btn-big wall mb5"/>
+                    <!-- 비밀번호 분실  -->
+                    <div>
+                        <a href="#" id="link-find-password" th:utext="#{비밀번호분실_타이틀}" style="float:right;">비밀번호 변경</a>
+                    </div>
+                </form>
+            </section>
+            <!-- Right Block -->
+            <section class="rightBox match-height">
+                <div class="msgBlock">
+                    <span class="rect-dot">&#9608;</span>
+                    <p th:utext="#{IAT_로그인페이지_가이드1}"></p>
+
+                    <!--                    <p>-->
+                    <!--                        통합 인증(SSO) <span class="bold">아이디와 비밀번호</span>로-->
+                    <!--                        로그인하셔야 이용이 가능합니다.-->
+                    <!--                    </p>-->
+                </div>
+            </section>
+        </div>
+    </div>
+</main>
+
+<!-- 푸터 copyright 영역  -->
+<footer th:replace="include/iat/footer :: footer"></footer>
+</body>
+
+
+
+<div th:replace="include/jslib :: jslibs"></div>
+<script th:src="@{/resources/js/authentication/issacweb/issacwebLogin.js}"></script>
+
+</body>
+</html>

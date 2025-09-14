@@ -1,0 +1,223 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.pentasecurity.isignplus.agent.internal.AgentMapper">
+
+	<select id="findAgent" parameterType="long"
+            resultType="com.pentasecurity.isignplus.core.agent.model.AgentVO">
+		select 
+			SID as sid,
+			NAME as name,
+			DESCR as descr,
+			SERVICE_TYPE as serviceType,
+			SVCGROUPSID as svcGroupSid,
+			IP as ip,
+			PORT as port,
+			SERVERTYPE as serverType,
+			SERVERTYPE2 as serverType2,
+			ACSTIMEFROM as acsTimeFrom,
+			ACSTIMETO as acsTimeTo,
+			ISENCRYPT as isEncrypt,
+			AUTHMETHOD as authType,
+			AUTHMETHOD2 as authType2,
+			ISMUTUAL as isMutual,
+			REQUESTAGENT as requestAgent,
+			ACCESS_CONTROL_POLICY as accessControlPolicy,
+			CRTADMINSID as crtAdminSid,
+			CRTDATE as crtDate,
+			MDFADMINSID as mdfAdminSid,
+			MDFDATE as mdfDate,
+			DN as dn,
+			NOTIFY as notify,
+			USEISIGNPAGE as useIsignPage,
+			USEISIGNPAGE2 as useIsignPage2,
+			AUTHORIZATION_URL as authorizationUrl,
+			RETURNURL as returnUrl,
+			AUTHURL as authUrl,
+			AUTHURL2 as authUrl2,
+			LOGOUTURL as logoutUrl,
+			USE_IP_CONTROL as useIpControl,
+			DEFAULT_SERVICE as defaultService,
+			USEOAUTH as useOauth
+		from 
+	      	isign_service 
+	    where 
+	    	sid = #{sid}
+	</select>
+	
+	<select id="findDefaultAgent"
+            resultType="com.pentasecurity.isignplus.core.agent.model.AgentVO">
+		select 
+			SID as sid,
+			NAME as name,
+			DESCR as descr,
+			SERVICE_TYPE as serviceType,
+			SVCGROUPSID as svcGroupSid,
+			IP as ip,
+			PORT as port,
+			SERVERTYPE as serverType,
+			SERVERTYPE2 as serverType2,
+			ACSTIMEFROM as acsTimeFrom,
+			ACSTIMETO as acsTimeTo,
+			ISENCRYPT as isEncrypt,
+			AUTHMETHOD as authType,
+			AUTHMETHOD2 as authType2,
+			ISMUTUAL as isMutual,
+			REQUESTAGENT as requestAgent,
+			ACCESS_CONTROL_POLICY as accessControlPolicy,
+			CRTADMINSID as crtAdminSid,
+			CRTDATE as crtDate,
+			MDFADMINSID as mdfAdminSid,
+			MDFDATE as mdfDate,
+			DN as dn,
+			NOTIFY as notify,
+			USEISIGNPAGE as useIsignPage,
+			USEISIGNPAGE2 as useIsignPage2,
+			AUTHORIZATION_URL as authorizationUrl,
+			RETURNURL as returnUrl,
+			AUTHURL as authUrl,
+			AUTHURL2 as authUrl2,
+			LOGOUTURL as logoutUrl,
+			USE_IP_CONTROL as useIpControl,
+			DEFAULT_SERVICE as defaultService,
+			USEOAUTH as useOauth
+		from 
+	      	isign_service 
+	    where 
+	    	DEFAULT_SERVICE = '1'
+	    order by
+	    	sid desc
+		limit 1
+	</select>
+	
+	<select id="findAgentList"
+            resultType="com.pentasecurity.isignplus.core.agent.model.AgentVO">
+		select 
+			SID as sid,
+			NAME as name,
+			DESCR as descr,
+			SERVICE_TYPE as serviceType,
+			SVCGROUPSID as svcGroupSid,
+			IP as ip,
+			PORT as port,
+			SERVERTYPE as serverType,
+			SERVERTYPE2 as serverType2,
+			ACSTIMEFROM as acsTimeFrom,
+			ACSTIMETO as acsTimeTo,
+			ISENCRYPT as isEncrypt,
+			AUTHMETHOD as authType,
+			AUTHMETHOD2 as authType2,
+			ISMUTUAL as isMutual,
+			REQUESTAGENT as requestAgent,
+			ACCESS_CONTROL_POLICY as accessControlPolicy,
+			CRTADMINSID as crtAdminSid,
+			CRTDATE as crtDate,
+			MDFADMINSID as mdfAdminSid,
+			MDFDATE as mdfDate,
+			DN as dn,
+			NOTIFY as notify,
+			USEISIGNPAGE as useIsignPage,
+			USEISIGNPAGE2 as useIsignPage2,
+			SHORT_CUT_URL as shortCutUrl,
+			AUTHORIZATION_URL as authorizationUrl,
+			RETURNURL as returnUrl,
+			AUTHURL as authUrl,
+			AUTHURL2 as authUrl2,
+			LOGOUTURL as logoutUrl,
+			USE_IP_CONTROL as useIpControl,
+			DEFAULT_SERVICE as defaultService,
+			USEOAUTH as useOauth
+		from 
+	      	isign_service
+	    where
+	    	SHORT_CUT_URL is not NULL AND SHORT_CUT_URL != ''
+	    order by 
+	    	sid 
+	</select>
+	
+	<select id="findAuthorizedAgentListByUserSid" parameterType="long"
+            resultType="com.pentasecurity.isignplus.core.agent.model.AgentVO">
+		select 
+			SID as sid,
+			NAME as name,
+			DESCR as descr,
+			SERVICE_TYPE as serviceType,
+			SVCGROUPSID as svcGroupSid,
+			IP as ip,
+			PORT as port,
+			SERVERTYPE as serverType,
+			SERVERTYPE2 as serverType2,
+			ACSTIMEFROM as acsTimeFrom,
+			ACSTIMETO as acsTimeTo,
+			ISENCRYPT as isEncrypt,
+			AUTHMETHOD as authType,
+			AUTHMETHOD2 as authType2,
+			ISMUTUAL as isMutual,
+			REQUESTAGENT as requestAgent,
+			ACCESS_CONTROL_POLICY as accessControlPolicy,
+			CRTADMINSID as crtAdminSid,
+			CRTDATE as crtDate,
+			MDFADMINSID as mdfAdminSid,
+			MDFDATE as mdfDate,
+			DN as dn,
+			NOTIFY as notify,
+			USEISIGNPAGE as useIsignPage,
+			USEISIGNPAGE2 as useIsignPage2,
+			SHORT_CUT_URL as shortCutUrl,
+			AUTHORIZATION_URL as authorizationUrl,
+			RETURNURL as returnUrl,
+			AUTHURL as authUrl,
+			AUTHURL2 as authUrl2,
+			LOGOUTURL as logoutUrl,
+			USE_IP_CONTROL as useIpControl,
+			DEFAULT_SERVICE as defaultService,
+			USEOAUTH as useOauth
+		from 
+	      	isign_service
+	    where
+	    	sid in (
+		    	select DISTINCT ssid 
+				from isign_roleservicemap s, isign_roleusermap u
+				where s.RSID = u.RSID
+				and u.USID = #{sid}
+	    	) AND SHORT_CUT_URL is not NULL AND SHORT_CUT_URL != ''
+	    order by 
+	    	sid 
+	</select>
+	
+	<select id="findLogoutUrlList" resultType="String">
+		select 
+			LOGOUTURL
+		from 
+	      	isign_service 
+	    where
+	      	LOGOUTURL is not null 
+	   	and 
+	   		LOGOUTURL != '' 
+	</select>
+
+    <select id="findAfterLogoutUrl" parameterType="Long" resultType="String">
+		select
+			AFTER_LOGOUTURL
+		from
+	      	isign_service
+	    where
+	      	SID = #{sid}
+	</select>
+	
+	<select id="findAgentAccessIpList" 
+			parameterType="com.pentasecurity.isignplus.core.agent.model.AgentAccessIpVO"
+            resultType="com.pentasecurity.isignplus.core.agent.model.AgentAccessIpVO">
+        select
+			SSID as ssid,
+			IP as ip,
+			SATYPE as type
+		from 
+	    	isign_serviceaccessip s,
+	      	isign_registerip r
+	    where 
+	    	s.IPSID = r.IPSID
+	    and
+	    	SSID = #{ssid}
+	</select>
+	
+</mapper>

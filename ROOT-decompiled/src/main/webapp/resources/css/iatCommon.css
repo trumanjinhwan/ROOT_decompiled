@@ -1,0 +1,117 @@
+/*IAT 인증 관련*/
+
+.sub-title{
+    font-size: 20px;
+    font-weight: 500;
+}
+.qr-div {
+    text-align: center;
+    border: 1px solid #d3d3d3;
+    padding: 10px 10px 10px 10px;
+    background: #cbd07b30;
+}
+.guide-div{
+    border: 1px solid #d3d3d3;
+    padding: 15px 10px 10px 0px;
+    margin-top:20px;background: #f6f6f6;
+}
+.otp-info-div{
+    border: 1px solid #d3d3d3;
+    padding: 25px 10px 10px 10px;
+    background: #7ba9d024;
+}
+.guide-div{
+    border: 1px solid #d3d3d3;
+    padding: 15px 10px 10px 0px;
+    margin-top:20px;
+    background: #F0F4F5;
+}
+.btn-select-div{
+    border: 1px solid #d3d3d3;
+    padding: 10px 10px 0px 10px;
+}
+.btn-col-div{
+    margin-right: 25px;
+    margin-left: 7px;
+}
+.btn-authtype-style{
+    margin-bottom: 10px;
+    width: 180px;
+    font-size: 14px;
+    font-weight: 700;
+    color:#fff;
+}
+/*인증 나가기 , 뒤로 버튼 */
+.btn-auth-exit{
+    background: #6F8996;
+    color:#fff;
+    font-size: 14px;
+    font-weight: 700;
+    border: 1px solid #6F8996;
+}
+.btn-auth-exit:hover{
+    color : #6F8996;
+    background: #FFFFFF;
+    transition: all 0.5s;
+}
+/*인증 확인 버튼*/
+.btn-auth-confirm{
+    background: #00B0F0;
+    color:#fff;
+    font-size: 14px;
+    font-weight: 700;
+    border: 1px solid #00B0F0;
+}
+.btn-auth-confirm:hover{
+    color : #00B0F0;
+    background: #FFFFFF;
+    transition: all 0.5s;
+}
+/*수동인증 버튼*/
+.btn-auth-passive{
+    background: #404041;
+    color:#fff;
+    font-size: 14px;
+    font-weight: 700;
+    border: 1px solid #404041;
+}
+.btn-auth-passive:hover{
+    color : #404041;
+    background: #FFFFFF;
+    transition: all 0.5s;
+}
+/*재인증 버튼*/
+.btn-auth-reregister{
+    background: #404041;
+    color:#fff;
+    font-size: 14px;
+    font-weight: 700;
+    border: 1px solid #404041;
+}
+.btn-auth-reregister:hover{
+    color : #404041;
+    background: #FFFFFF;
+    transition: all 0.5s;
+}
+
+/*인증 선택 등록버튼 */
+.btn-auth-register{
+    background: #6BD089;
+    border: 1px solid #6BD089;
+}
+.btn-auth-register:hover{
+    color : #6BD089;
+    background: #FFFFFF;
+    transition: all 0.5s;
+}
+
+/*미인증 선택 등록 버튼*/
+.btn-auth-unregister{
+    background: #FFB27D;
+    border: 1px solid #FFB27D;
+}
+.btn-auth-unregister:hover{
+    color : #FFB27D;
+    background: #FFFFFF;
+    transition: all 0.5s;
+}

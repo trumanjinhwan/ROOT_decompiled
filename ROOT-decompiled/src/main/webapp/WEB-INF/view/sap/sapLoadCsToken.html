@@ -1,0 +1,28 @@
+<!doctype html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <div th:include="authentication/pki/pkiHeader :: head_script"></div>
+    <div th:replace="include/head :: head"></div>
+    <title>ISign+</title>
+</head>
+
+<body>
+<form id="form-send" method="post">
+    <input type="hidden" id="secureToken" name="secureToken">
+    <input type="hidden" id="secureSessionId" name="secureSessionId">
+    <input type="hidden" id="system_Id" name="system_Id" th:value="${systemId}">
+    <input type="hidden" id="command" name="command" th:value="${command}">
+    <input type="hidden" id="sapMode" name="sapMode" th:value="${sapMode}">
+</form>
+
+<div th:replace="include/jslib :: jslibs"></div>
+<div th:include="authentication/pki/pkiPopup :: pkiPopup"></div>
+<!--
+<script th:src="@{/resources/js/common/jquery-1.12.4.js}"></script>
+-->
+<script th:src="@{/resources/js/sap/sapLoadCsToken.js}"></script>
+<input type="hidden" id="whiteList" th:value="${whiteList}">
+</body>
+</html>

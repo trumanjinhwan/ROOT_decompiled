@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.pentasecurity.isignplus.externaldb.external.ExternaldbMapper">
+
+	<select id="findUser" parameterType="java.lang.String" resultType="com.pentasecurity.isignplus.core.user.model.UserVO">
+		SELECT
+			id,
+			password as pwd,
+			name as nameKor,
+			'1' as employmentStatus, <!-- ISign+에서는 재직상태가 필수입니다. 외부DB에는 재직상태가 없는것을 가정하고 외부DB에서 검색되는 사용자는 재직중이라고 판단하였습니다. 외부DB에서 재직상태를 사용하고 있다면 커스터 마이징에 대해서 개발팀과 의논 바랍니다. 1 : 재직중-->
+			pki_dn as pkiDn,
+			pki_sn as pkiSn
+		FROM
+			external_db_user
+		WHERE
+			id = #{id}
+	</select>
+
+	<select id="findUserByPkiDn" parameterType="java.lang.String" 
+			resultType="com.pentasecurity.isignplus.core.user.model.UserVO">
+		SELECT
+            id,
+            password as pwd,
+            name as nameKor,
+            '1' as employmentStatus, <!-- ISign+에서는 재직상태가 필수입니다. 외부DB에는 재직상태가 없는것을 가정하고 외부DB에서 검색되는 사용자는 재직중이라고 판단하였습니다. 외부DB에서 재직상태를 사용하고 있다면 커스터 마이징에 대해서 개발팀과 의논 바랍니다. 1 : 재직중-->
+            pki_dn as pkiDn,
+            pki_sn as pkiSn
+        FROM
+            external_db_user
+	    WHERE
+	        pki_dn = #{pkiDn}
+	</select>
+    
+    <select id="getUserInfo" parameterType="java.lang.String" resultType="hashMap">
+        SELECT
+            id,
+            password as pwd,
+            name as nameKor,
+            '1' as employmentStatus, <!-- ISign+에서는 재직상태가 필수입니다. 외부DB에는 재직상태가 없는것을 가정하고 외부DB에서 검색되는 사용자는 재직중이라고 판단하였습니다. 외부DB에서 재직상태를 사용하고 있다면 커스터 마이징에 대해서 개발팀과 의논 바랍니다. 1 : 재직중-->
+            pki_dn as pkiDn,
+            pki_sn as pkiSn
+        FROM
+            external_db_user
+        WHERE
+            id = #{userId}
+    </select>
+	
+</mapper>

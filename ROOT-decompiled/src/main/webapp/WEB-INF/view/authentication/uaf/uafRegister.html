@@ -1,0 +1,116 @@
+<!doctype html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <div th:replace="include/head :: head"></div>
+    <title>ISign+</title>
+</head>
+<body class="hold-transition login-page">
+<div class="login-box" style="width:360px;">
+    <div class="login-logo"><a href="/login.html">iSIGN+</a></div>
+        
+    <div class="login-box-body">
+
+        <p class="login-box-msg" th:utext="#{UAF_등록_타이틀}"></p>
+        <form id="form-regist">
+            <input type="hidden" id="agentId" name="agentId" th:value="${agentId}">
+            <div class="alert alert-danger" style="display:none;" id="error-alert">
+            </div>
+            <div class="form-group has-feedback">
+                <input type="text" class="form-control" placeholder="Login ID" id="id"name="id">
+                <span class="glyphicon glyphicon-user form-control-feedback"></span>
+            </div>
+            <div class="form-group has-feedback">
+                <input type="password" class="form-control" placeholder="Password" id="pw" name="pw">
+                <span class="glyphicon glyphicon-lock form-control-feedback"></span>
+            </div>
+            <div class="row">
+                <div class="col-xs-4">
+               </div>
+                <div class="col-xs-4">
+                    <button type="button" id="btn-login" class="btn btn-default btn-block btn-flat" th:utext="#{UAF_등록_UAF등록_취소}">취소</button>
+                </div>
+                <div class="col-xs-4">
+                    <button type="button" id="btn-regist" class="btn btn-primary btn-block btn-flat" th:utext="#{UAF_등록_버튼}"></button>
+                </div>
+            </div>
+        </form>
+    </div>
+    
+    <!-- regist device modal -->
+    <div class="modal fade" tabindex="-1" role="dialog" id="regist-device-modal">
+        <div class="modal-dialog" style="width:400px">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                    <h4 class="modal-title" data-role="title" th:utext="#{UAF_등록_device등록_타이틀}">UAF 단말기 등록</h4>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-xs-12">
+                            <div class="form-group">
+                                <span th:utext="#{UAF_등록_device등록_설명}"></span>
+                            </div>
+                            <div class="form-group">
+                                <label class="control-label" th:utext="#{UAF_등록_device등록_인증코드}">인증 코드</label>
+                                <div>
+                                    <input type="text" class="form-control" name="authCode" id="authCode" disabled="disabled">
+                                </div>
+                            </div>
+                            <div class="form-group" id="divQrCode" style="display: none;">
+                                <label class="control-label" th:utext="#{UAF_등록_device등록_QR코드}">QR Code</label>
+                                <div>
+                                    <p><img border="1px" id="qrCode" style="margin-left:100px;" /></p>
+                                </div>
+                            </div>
+                            <div class="form-group" id="divUrl" style="display: none;">
+                                <label class="control-label" th:utext="#{UAF_등록_device등록_url}">서버 URL</label>
+                                <div>
+                                    <input type="text" class="form-control" name="url" id="url" disabled="disabled">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary" id="btn-device-complete" th:utext="#{UAF_등록_device등록_완료}">UAF 등록 완료</button>
+                    <button type="button" class="btn btn-default" data-dismiss="modal" th:utext="#{UAF_등록_device등록_닫기}">닫기</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- regist uaf modal -->
+    <div class="modal fade" tabindex="-1" role="dialog" id="regist-uaf-modal">
+        <div class="modal-dialog" style="width:400px">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                    <h4 class="modal-title" data-role="title" th:utext="#{UAF_등록_UAF등록_타이틀}">UAF 등록</h4>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-xs-12">
+                            <div class="form-group">
+                                <span th:utext="#{UAF_등록_UAF등록_설명1}"></span>
+                            </div>
+                        </div>
+                        <div class="col-xs-12">
+                            <div class="form-group">
+                                <span th:utext="#{UAF_등록_UAF등록_설명2}"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-success" id="btn-re-push" th:utext="#{UAF_등록_UAF등록_알림재전송}">알림 재전송</button>
+                    <button type="button" class="btn btn-primary" id="btn-uaf-complete" th:utext="#{UAF_등록_UAF등록_완료}">UAF 등록 완료</button>
+                    <button type="button" class="btn btn-default" data-dismiss="modal" th:utext="#{UAF_등록_UAF등록_닫기}">닫기</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div th:replace="include/jslib :: jslibs"></div>
+<script th:src="@{/resources/js/authentication/uaf/uafRegister.js}"></script>
+</body>
+</html>

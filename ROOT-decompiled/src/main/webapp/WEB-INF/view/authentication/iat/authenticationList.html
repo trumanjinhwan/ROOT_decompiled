@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head th:replace="include/iat/head :: head"></head>
+<!-- 헤더 영역  -->
+<header th:replace="include/iat/header :: header"></header>
+<!-- 컨텐츠 영역(헤더,푸터 제외한 전체)  -->
+<main>
+    <!-- UI Area  -->
+    <div class="mainBox trans">
+        <!-- 원형 심볼  -->
+        <div class="circle-symbol auth"></div>
+
+        <!-- UI title -->
+        <h1 class="title" th:utext="#{IAT2_인증목록_타이틀}">인증</h1>
+
+        <!-- Container left, right box -->
+        <div class="content-container">
+            <!-- 탭 메뉴 전체 -->
+            <div class="tab_upbar">
+                <form>
+                    <input type="hidden" id="userId" name="userId" th:value="${userId}">
+                    <input type="hidden" id="agentId" name="agentId" th:value="${agentId}">
+                    <input type="hidden" id="requestId" name="requestId" th:value="${requestId}">
+                    <input type="hidden" id="authenticationQr" name="authenticationQr" th:value="${authenticationQr}">
+                    <input type="hidden" id="availableAuthenticationType" name="availableAuthenticationType" th:value="${availableAuthenticationType}">
+                    <input type="hidden" id="qrCode" name="qrCode" th:value="${qrCode}">
+                    <input type="hidden" id="authenticationList" name="authenticationList" th:value="${authenticationList}">
+                    <input type="hidden" id="authenticationResultCycle" name="authenticationResultCycle" th:value="${authenticationResultCycle}">
+                    <input type="hidden" id="authenticationResultCnt" name="authenticationResultCnt" th:value="${authenticationResultCnt}">
+                </form>
+                <!-- 메뉴와 연결된 라디오 버튼들  -->
+                <input class="radio one" id="one" name="group" type="radio" checked />
+                <input class="radio two" id="two" name="group" type="radio" />
+                <input class="radio three" id="three" name="group" type="radio" />
+                <input class="radio four" id="four" name="group" type="radio" />
+                <!-- 메뉴 버튼들  -->
+                <div class="tabs">
+                    <label id="label-request-authentication" class="tab one-tab" for="one" th:utext="#{IAT2_인증목록_인증요청}"> 인증 요청 </label>
+                    <label id="label-otp-authentication" class="tab two-tab" for="two" style="display: none" th:utext="#{IAT2_인증목록_OTP인증}">OTP 인증 </label>
+                    <label id="label-qr-authentication" class="tab three-tab"  for="three" style="display: none" th:utext="#{IAT2_인증목록_QR인증}">QR 인증</label>
+                    <label id="label-manual-authentication" class="tab four-tab" for="four" th:utext="#{IAT2_인증목록_수동인증}"> 수동 인증</label>
+                </div>
+                <!-- 컨텐츠 전체  -->
+                <div class="panels">
+                    <!-- //  인증 요청    // -->
+                    <div class="panel one-panel">
+                        <!-- Left Block -->
+                        <section class="leftBox">
+                            <form class="form" action="">
+                                <!-- 인증 진행하기  -->
+                                <div class="relative mb95">
+                                    <p class="messege" th:utext="#{IAT2_인증목록_가이드1}">
+                                        앱으로 <br />인증 요청
+                                        메시지를<br />
+                                        발송하였습니다.
+                                    </p>
+                                </div>
+                                <div class="flex-h">
+                                    <!-- 초기 화면 버튼  -->
+                                    <input name="btn-exit" type="button" th:value="#{IAT2_버튼_초기화면}" value="초기 화면" class="btn btn-clr-darkgray flex-item-width" onclick=""/>
+                                    <input style="display: none" id="btn-app-authentication" name="btn-app-authentication" type="button" th:value="#{IAT2_버튼_인증}" value="인증" class="btn btn-clr-darkgray flex-item-width" onclick="" />
+                                    <!-- 기기 재등록 버튼  -->
+                                    <input name="btn-again-device-register" type="button" th:value="#{IAT2_버튼_기기재등록}" value="기기 재등록" class="btn btn-clr-bluegray flex-item-width" onclick=""/>
+                                </div>
+                            </form>
+                        </section>
+                        <!-- Right Block -->
+                        <section class="rightBox" style="height: 290px">
+                            <div class="msgBlock">
+                                <span class="rect-dot">&#9608;</span>
+                                <p th:utext="#{IAT2_인증목록_가이드2}">
+                                    iSIGN+ PASS v2 앱에서 인증 요청
+                                    메시지를 확인하세요.
+                                </p>
+                            </div>
+                            <div class="msgBlock">
+                                <span class="rect-dot">&#9608;</span>
+                                <p th:utext="#{IAT2_인증목록_가이드3}">
+                                    앱에서 인증을 완료하면 자동으로
+                                    로그인 됩니다.
+                                </p>
+                            </div>
+                            <div class="msgBlock">
+                                <span class="rect-dot">&#9608;</span>
+                                <p th:utext="#{IAT2_인증목록_가이드4}">
+                                    앱에 인증 요청 메시지가 도착하지
+                                    않으면 수동인증을 이용하세요.
+                                </p>
+                            </div>
+                        </section>
+                    </div>
+                    <!-- //  OTP 인증    // -->
+                    <div class="panel two-panel">
+                        <!-- Left Block -->
+                        <section class="leftBox">
+                            <form class="form" action="">
+                                <!-- OTP 번호 입력  -->
+                                <div class="relative mb10">
+                                    <input type="text" id="otp-number" name="otp-number" th:placeholder="#{IAT2_인증목록_OTP번호입력}" placeholder="OTP 번호 입력"/>
+                                </div>
+                                <!-- 인증  -->
+                                <div class="relative mb100">
+                                    <input type="button" id="btn-otp-authenticate" th:value="#{IAT2_버튼_인증}" value="인증" class="btn wall" onclick=""/>
+                                </div>
+
+                                <div class="flex-h">
+                                    <!-- 초기 화면 버튼  -->
+                                    <input name="btn-exit" type="button" th:value="#{IAT2_버튼_초기화면}" value="초기 화면" class="btn btn-clr-darkgray flex-item-width mt60" onclick=""/>
+
+                                    <!-- 기기 재등록 버튼  -->
+                                    <input name="btn-again-device-register" type="button" th:value="#{IAT2_버튼_기기재등록}" value="기기 재등록" class="btn btn-clr-bluegray flex-item-width mt60" onclick=""/>
+                                </div>
+                            </form>
+                        </section>
+                        <!-- Right Block -->
+                        <section class="rightBox" style="height: 290px">
+                            <div class="msgBlock">
+                                <span class="rect-dot">&#9608;</span>
+                                <p th:utext="#{IAT2_인증목록_가이드5}">
+                                    iSIGN+ PASS v2앱에서 인증 수단을
+                                    OTP로 선택한 경우 사용합니다.
+                                </p>
+                            </div>
+                            <div class="msgBlock">
+                                <span class="rect-dot">&#9608;</span>
+                                <p th:utext="#{IAT2_인증목록_가이드6}">
+                                    앱에 표시된 OTP 번호를 입력하세요.
+                                </p>
+                            </div>
+                        </section>
+                    </div>
+                    <!-- //  QR 인증    // -->
+                    <div class="panel three-panel">
+                        <!-- Left Block -->
+                        <section class="leftBox">
+                            <form class="form" action="">
+                                <!-- QR Code 이미지  -->
+                                <div class="qrcode relative mt10 mb60 text_center">
+                                    <img th:src="'data:image/png;base64,'+${qrCode}" class="icon-qrcode" alt="qrcode icon"/>
+                                </div>
+
+                                <div class="flex-h">
+                                    <!-- 초기 화면 버튼  -->
+                                    <input name="btn-exit" type="button" th:value="#{IAT2_버튼_초기화면}" value="초기 화면" class="btn btn-clr-darkgray flex-item-width" onclick=""/>
+
+                                    <!-- 기기 재등록 버튼  -->
+                                    <input name="btn-again-device-register" type="button" th:value="#{IAT2_버튼_기기재등록}" value="기기 재등록" class="btn btn-clr-bluegray flex-item-width" onclick=""/>
+                                </div>
+                            </form>
+                        </section>
+                        <!-- Right Block -->
+                        <section class="rightBox" style="height: 290px">
+                            <div class="msgBlock">
+                                <span class="rect-dot">&#9608;</span>
+                                <p th:utext="#{IAT2_인증목록_가이드7}">
+                                    iSIGN+ PASS v2앱에서 인증 수단을 QR
+                                    인증으로 선택한 경우 사용합니다.
+                                </p>
+                            </div>
+                            <div class="msgBlock">
+                                <span class="rect-dot">&#9608;</span>
+                                <p th:utext="#{IAT2_인증목록_가이드8}">앱 카메라로 QR 코드를 스캔하세요.</p>
+                            </div>
+                        </section>
+                    </div>
+                    <!-- //  수동 인증    // -->
+                    <div class="panel four-panel">
+                        <!-- Left Block -->
+                        <section class="leftBox">
+                            <form class="form" action="">
+                                <!-- QR Code 이미지  -->
+                                <div class="qrcode relative mt10 mb60 text_center">
+                                    <img th:src="'data:image/png;base64,'+${authenticationQr}" class="icon-qrcode" alt="qrcode icon" />
+                                </div>
+                                 <div class="flex-h">
+                                    <!-- 초기 화면 버튼  -->
+                                    <input name="btn-exit" type="button" th:value="#{IAT2_버튼_초기화면}" value="초기 화면" class="btn btn-clr-darkgray flex-item-width" onclick=""/>
+                                    <!-- 기기 재등록 버튼  -->
+                                    <input name="btn-again-device-register" type="button" th:value="#{IAT2_버튼_기기재등록}" value="기기 재등록" class="btn btn-clr-bluegray flex-item-width" onclick=""/>
+                                </div>
+                            </form>
+                        </section>
+                        <!-- Right Block -->
+                        <section class="rightBox" style="height: 290px">
+                            <div class="msgBlock">
+                                <span class="rect-dot">&#9608;</span>
+                                <p th:utext="#{IAT2_인증목록_가이드9}" >
+                                    iSIGN+ PASS v2 앱에 인증 요청
+                                    메시지가 도착하지 않으면 사용합니다.
+                                </p>
+                            </div>
+                            <div class="msgBlock">
+                                <span class="rect-dot">&#9608;</span>
+                                <p th:utext="#{IAT2_인증목록_가이드10}" >
+                                    앱 좌측 상단의 [메뉴] > [인증
+                                    수행]을 선택하신 후 카메라로 QR
+                                    코드를 스캔하세요.
+                                </p>
+                            </div>
+                        </section>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+<!-- 푸터 copyright 영역  -->
+<footer th:replace="include/iat/footer :: footer"></footer>
+</body>
+<div th:replace="include/jslib :: jslibs"></div>
+<script th:inline="javascript">
+    var modelAuthenticationList = [[${authenticationList}]];
+</script>
+<script th:src="@{/resources/js/authentication/iat/authenticationList.js}"></script>
+</html>

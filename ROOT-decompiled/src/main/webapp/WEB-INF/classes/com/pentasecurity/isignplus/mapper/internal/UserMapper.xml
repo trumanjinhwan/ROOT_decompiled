@@ -1,0 +1,418 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.pentasecurity.isignplus.user.internal.UserMapper">
+	<select id="findUserBySid" parameterType="java.lang.Long" resultType="com.pentasecurity.isignplus.core.user.model.UserVO">
+		SELECT
+			SID as sid,
+			ID as id,
+			PWD as pwd,
+			NAME_KOR as nameKor,
+			NAME_ENG as nameEng,
+			NAME_CHN as nameChn,
+			RESID as resid,
+			EMPID as empid,
+			EMAIL as email,
+			OFFICEPHONE as officephone,
+			MOBILE as mobile,
+			DEPARTCODE as departcode,
+			TITLECODE as titlecode,
+			POSITIONCODE as positioncode,
+			PRIMARYDUTYCODE as primarydutycode,
+			SUBDUTYCODE as subdutycode,
+			EMPGROUPCODE as empgroupcode,
+			ADDITIONALTITLECODE as additionaltitlecode,
+			EMPTYPE as emptype,
+			CRTADMINSID as crtadminsid,
+			CRTDATE as crtdate,
+			MDFADMINSID as mdfadminsid,
+			MDFDATE as mdfdate,
+			MDFREASON as mdfreason,
+			PROVINCE as province,
+			COUNTY as county,
+			STREET as street,
+			POB as pob,
+			ZIPCODE as zipCode,
+			ADDR as addr,
+			HOMEADDR as homeAddr,
+			HOMEPHONE as homePhone,
+			FAX as fax,
+			EMPLOYMENT_STATUS as employmentStatus,
+			SAML_NAM_ID as samlNamId,
+			NOTES_ID as notesId,
+			USE_IP_CONTROL as useIpControl,
+			Type as type
+		FROM
+			isign_user
+		WHERE
+			sid = #{sid}
+	</select>
+
+	<select id="findUserById" parameterType="java.lang.String" resultType="com.pentasecurity.isignplus.core.user.model.UserVO">
+		SELECT
+			user.SID as sid,
+			ID as id,
+			PWD as pwd,
+			user.NAME_KOR as nameKor,
+			user.NAME_ENG as nameEng,
+			NAME_CHN as nameChn,
+			RESID as resid,
+			EMPID as empid,
+			EMAIL as email,
+			OFFICEPHONE as officephone,
+			MOBILE as mobile,
+			DEPARTCODE as departcode,
+			TITLECODE as titlecode,
+			POSITIONCODE as positioncode,
+			PRIMARYDUTYCODE as primarydutycode,
+			SUBDUTYCODE as subdutycode,
+			EMPGROUPCODE as empgroupcode,
+			ADDITIONALTITLECODE as additionaltitlecode,
+			EMPTYPE as emptype,
+			CRTADMINSID as crtadminsid,
+			CRTDATE as crtdate,
+			MDFADMINSID as mdfadminsid,
+			MDFDATE as mdfdate,
+			MDFREASON as mdfreason,
+			PROVINCE as province,
+			COUNTY as county,
+			STREET as street,
+			POB as pob,
+			ZIPCODE as zipCode,
+			ADDR as addr,
+			HOMEADDR as homeAddr,
+			HOMEPHONE as homePhone,
+			FAX as fax,
+			EMPLOYMENT_STATUS as employmentStatus,
+			SAML_NAM_ID as samlNamId,
+			NOTES_ID as notesId,
+			USE_IP_CONTROL as useIpControl,
+			LAST_LOGIN_DATE as lastLoginDate,
+			LAST_PREVIOUS_LOGIN_DATE as lastPreviousLoginDate,
+            pki.dn as pkiDn,
+            pki.sn as pkiSn,
+            dept.NAME_KOR AS departName,
+            isign_position.NAME_KOR AS position,
+            Type as type
+		FROM
+			isign_user user
+			left outer join isign_pki_info pki on user.SID = pki.sid
+            left outer join (
+                select sid, name_kor, parentsid from ISIGN_DEPT
+                union all
+                select -1, 'Unspecified', 0
+            ) dept on user.DEPARTCODE = dept.SID
+            left outer join isign_position isign_position on user.POSITIONCODE = isign_position.SID
+		WHERE
+			id = #{id}
+	</select>
+	
+	<select id="findUserBySamlNamId" parameterType="java.lang.String" resultType="com.pentasecurity.isignplus.core.user.model.UserVO">
+		SELECT
+			SID as sid,
+			ID as id,
+			PWD as pwd,
+			NAME_KOR as nameKor,
+			NAME_ENG as nameEng,
+			NAME_CHN as nameChn,
+			RESID as resid,
+			EMPID as empid,
+			EMAIL as email,
+			OFFICEPHONE as officephone,
+			MOBILE as mobile,
+			DEPARTCODE as departcode,
+			TITLECODE as titlecode,
+			POSITIONCODE as positioncode,
+			PRIMARYDUTYCODE as primarydutycode,
+			SUBDUTYCODE as subdutycode,
+			EMPGROUPCODE as empgroupcode,
+			ADDITIONALTITLECODE as additionaltitlecode,
+			EMPTYPE as emptype,
+			CRTADMINSID as crtadminsid,
+			CRTDATE as crtdate,
+			MDFADMINSID as mdfadminsid,
+			MDFDATE as mdfdate,
+			MDFREASON as mdfreason,
+			PROVINCE as province,
+			COUNTY as county,
+			STREET as street,
+			POB as pob,
+			ZIPCODE as zipCode,
+			ADDR as addr,
+			HOMEADDR as homeAddr,
+			HOMEPHONE as homePhone,
+			FAX as fax,
+			EMPLOYMENT_STATUS as employmentStatus,
+			SAML_NAM_ID as samlNamId,
+			NOTES_ID as notesId,
+			USE_IP_CONTROL as useIpControl,
+			LAST_LOGIN_DATE as lastLoginDate,
+			LAST_PREVIOUS_LOGIN_DATE as lastPreviousLoginDate
+		FROM
+			isign_user
+		WHERE
+			SAML_NAM_ID = #{id}
+	</select>
+	
+	<select id="findUserAccessIpListById" 
+			parameterType="String"
+            resultType="com.pentasecurity.isignplus.core.user.model.UserAccessIpVO">
+        select
+			u.SID as sid,
+			r.IP as ip
+		from 
+			isign_user u,
+	    	isign_useraccessip a,
+	      	isign_registerip r
+	    where 
+	    	u.SID = a.USID
+	    and
+	    	a.IPSID = r.IPSID
+	    and
+	    	u.id = #{id}
+	</select>
+	
+
+	<select id="findUserByPkiDn" parameterType="java.lang.String" 
+			resultType="com.pentasecurity.isignplus.core.user.model.UserVO">
+		SELECT
+			u.SID as sid,
+			ID as id,
+			PWD as pwd,
+			NAME_KOR as nameKor,
+			NAME_ENG as nameEng,
+			NAME_CHN as nameChn,
+			RESID as resid,
+			EMPID as empid,
+			EMAIL as email,
+			OFFICEPHONE as officephone,
+			MOBILE as mobile,
+			DEPARTCODE as departcode,
+			TITLECODE as titlecode,
+			POSITIONCODE as positioncode,
+			PRIMARYDUTYCODE as primarydutycode,
+			SUBDUTYCODE as subdutycode,
+			EMPGROUPCODE as empgroupcode,
+			ADDITIONALTITLECODE as additionaltitlecode,
+			EMPTYPE as emptype,
+			CRTADMINSID as crtadminsid,
+			CRTDATE as crtdate,
+			MDFADMINSID as mdfadminsid,
+			MDFDATE as mdfdate,
+			MDFREASON as mdfreason,
+			PROVINCE as province,
+			COUNTY as county,
+			STREET as street,
+			POB as pob,
+			ZIPCODE as zipCode,
+			ADDR as addr,
+			HOMEADDR as homeAddr,
+			HOMEPHONE as homePhone,
+			FAX as fax,
+			EMPLOYMENT_STATUS as employmentStatus,
+			SAML_NAM_ID as samlNamId,
+			NOTES_ID as notesId,
+			USE_IP_CONTROL as useIpControl,
+			p.DN as pkiDn,
+			p.SN as pkiSn
+		FROM
+			isign_user u,
+			isign_pki_info p
+		WHERE
+			u.SID = p.SID
+	    AND
+	        p.DN = #{pkiDn}
+	</select>
+
+	<select id="findUserListByPkiDn" parameterType="java.lang.String"
+			resultType="com.pentasecurity.isignplus.core.user.model.UserVO">
+		SELECT
+			u.SID as sid,
+			ID as id,
+			PWD as pwd,
+			NAME_KOR as nameKor,
+			NAME_ENG as nameEng,
+			NAME_CHN as nameChn,
+			RESID as resid,
+			EMPID as empid,
+			EMAIL as email,
+			OFFICEPHONE as officephone,
+			MOBILE as mobile,
+			DEPARTCODE as departcode,
+			TITLECODE as titlecode,
+			POSITIONCODE as positioncode,
+			PRIMARYDUTYCODE as primarydutycode,
+			SUBDUTYCODE as subdutycode,
+			EMPGROUPCODE as empgroupcode,
+			ADDITIONALTITLECODE as additionaltitlecode,
+			EMPTYPE as emptype,
+			CRTADMINSID as crtadminsid,
+			CRTDATE as crtdate,
+			MDFADMINSID as mdfadminsid,
+			MDFDATE as mdfdate,
+			MDFREASON as mdfreason,
+			PROVINCE as province,
+			COUNTY as county,
+			STREET as street,
+			POB as pob,
+			ZIPCODE as zipCode,
+			ADDR as addr,
+			HOMEADDR as homeAddr,
+			HOMEPHONE as homePhone,
+			FAX as fax,
+			EMPLOYMENT_STATUS as employmentStatus,
+			SAML_NAM_ID as samlNamId,
+			NOTES_ID as notesId,
+			USE_IP_CONTROL as useIpControl,
+			p.DN as pkiDn,
+			p.SN as pkiSn
+		FROM
+			isign_user u JOIN isign_pki_info p ON u.SID = p.SID
+		WHERE
+			p.DN = #{pkiDn} OR ID = #{userId}
+	</select>
+	
+	<update id="updatePassword" parameterType="com.pentasecurity.isignplus.core.user.model.UserVO">
+        UPDATE 
+            isign_user
+        SET
+            PWD = #{pwd}
+        WHERE
+            sid = #{sid}
+	</update>
+	
+	<update id="updateLastLoginDate" parameterType="com.pentasecurity.isignplus.core.user.model.UserVO">
+        UPDATE 
+            isign_user
+        SET
+        	LAST_PREVIOUS_LOGIN_DATE = #{lastPreviousLoginDate},
+            LAST_LOGIN_DATE = now()
+        WHERE
+            ID = #{id}
+	</update>
+    
+    <insert id="insertUserForExternalDb" parameterType="com.pentasecurity.isignplus.core.user.model.UserVO">
+        INSERT INTO ISIGN_USER(
+            ID,
+            NAME_KOR,
+            EMPID,
+            EMAIL,
+            OFFICEPHonE,
+            MOBILE,
+            DEPARTCODE,
+            TITLECODE,
+            CRTADMINSID,
+            CRTDATE,
+            EMPLOYMENT_STATUS,
+            SAML_NAM_ID,
+            USE_IP_ConTROL
+        ) VALUES(
+            #{id},
+            #{nameKor},
+            #{empid},
+            #{email},
+            '',
+            '',
+            -1,
+            0,
+            1,
+            now(),
+            1,
+            '',
+            0
+        )
+        <selectKey keyProperty="sid" resultType="long" order="AFTER">
+            SELECT (auto_increment-1)
+            FROM information_schema.tables
+            WHERE table_name = 'ISIGN_USER'
+            AND table_schema = DATABASE();
+        </selectKey>
+    </insert>
+
+	<insert id="insertOAuthUser" parameterType="com.pentasecurity.isignplus.core.user.model.UserVO">
+		INSERT INTO ISIGN_USER(
+		ID,
+		TYPE,
+		CRTDATE,
+		USE_IP_ConTROL
+		) VALUES(
+		#{id},
+		#{type},
+		now(),
+		0
+		)
+		<selectKey keyProperty="sid" resultType="long" order="AFTER">
+			SELECT LAST_INSERT_ID()
+		</selectKey>
+	</insert>
+    
+    <select id="getSidById" resultType="long" parameterType="String">
+        SELECT IFNULL(SUM(sid), -1) as sid FROM isign_user WHERE id = #{id}
+    </select>
+    
+    <insert id="insertOtpInfoForExternalDb" parameterType="long">
+        INSERT INTO isign_motp_info (SID, ISDEFAULTOTP)
+        VALUES (#{sid}, 1)
+    </insert>
+    
+    <select id="getUserInfo" resultType="hashMap" parameterType="hashMap">
+        SELECT
+            user.SID as sid,
+            ID as id,
+            user.NAME_KOR as nameKor,
+            user.NAME_ENG as nameEng,
+            NAME_CHN as nameChn,
+            RESID as resid,
+            EMPID as empid,
+            EMAIL as email,
+            OFFICEPHONE as officephone,
+            MOBILE as mobile,
+            DEPARTCODE as departcode,
+            TITLECODE as titlecode,
+            POSITIONCODE as positioncode,
+            PRIMARYDUTYCODE as primarydutycode,
+            SUBDUTYCODE as subdutycode,
+            EMPGROUPCODE as empgroupcode,
+            ADDITIONALTITLECODE as additionaltitlecode,
+            EMPTYPE as emptype,
+            CRTADMINSID as crtadminsid,
+            CRTDATE as crtdate,
+            MDFADMINSID as mdfadminsid,
+            MDFDATE as mdfdate,
+            MDFREASON as mdfreason,
+            PROVINCE as province,
+            COUNTY as county,
+            STREET as street,
+            POB as pob,
+            ZIPCODE as zipCode,
+            ADDR as addr,
+            HOMEADDR as homeAddr,
+            HOMEPHONE as homePhone,
+            FAX as fax,
+            PKIDN as pkiDn,
+            PKISN as pkiSn,
+            EMPLOYMENT_STATUS as employmentStatus,
+            SAML_NAM_ID as samlNamId,
+            NOTES_ID as notesId,
+            MOTP_KEY as motpKey,
+            USE_IP_CONTROL as useIpControl,
+            LAST_LOGIN_DATE as lastLoginDate,
+            LAST_PREVIOUS_LOGIN_DATE as lastPreviousLoginDate,
+            dept.NAME_KOR AS departName,
+            isign_position.NAME_KOR AS position
+        FROM
+            isign_user user
+            left outer join (
+                select sid, name_kor, parentsid from ISIGN_DEPT
+                union all
+                select -1, 'Unspecified', 0
+            ) dept on user.DEPARTCODE = dept.SID
+            left outer join isign_position isign_position on user.POSITIONCODE = isign_position.SID
+        WHERE
+            id = #{userId}
+    </select>
+
+	<select id="checkOAuthUser" parameterType="String" resultType="Boolean">
+        SELECT COUNT(*) FROM ISIGN_USER WHERE ID = #{id}
+    </select>
+
+</mapper>

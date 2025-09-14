@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<div th:include="authentication/pki/pkiHeader :: head_script"></div>
+<head th:replace="include/iat/head :: head"></head>
+<!-- 헤더 영역  -->
+<header th:replace="include/iat/header :: header"></header>
+
+<!-- 컨텐츠 영역(헤더,푸터 제외한 전체)  -->
+<main>
+    <!-- UI Area  -->
+    <div class="mainBox trans">
+        <!-- 원형 심볼  -->
+        <div class="circle-symbol"></div>
+
+        <!-- UI title -->
+        <h1 class="title" th:utext="#{PKI_타이틀}" >PKI 인증</h1>
+
+        <!-- Container left, right box -->
+        <div class="content-container">
+            <!-- Left Block -->
+            <section class="leftBox">
+                <form id="form-login">
+                    <input type="hidden" id="agentId" name="agentId" th:value="${agentId}">
+                    <input type="hidden" id="challenge" name="challenge" th:value="${challenge}">
+                    <input type="hidden" id="response" name="response" >
+                    <div class="flex-h">
+                        <!-- 인증서 등록 버튼  -->
+                        <input type="button" id="btn-regist" th:value="#{PKI_인증서등록}"  value="인증서 등록" class="btn flex-item-width2 mb25"/>
+                    </div>
+                    <div class="flex-h">
+                        <!-- 인증서 선택 버튼  -->
+                        <input type="button" id="btn-login" th:value="#{PKI_인증서선택}" value="인증서 선택" class="btn btn-clr-darkgray flex-item-width2"/>
+                    </div>
+                </form>
+            </section>
+
+            <!-- Right Block -->
+            <section class="rightBox match-height">
+                <div class="msgBlock">
+                    <span class="rect-dot">&#9608;</span>
+                    <p th:utext="#{PKI인증서로그인_가이드1}"></p>
+                    <!--                    <p>-->
+                    <!--                        PKI 인증서 등록을 위해서 "인증서 등록" 버튼을 클릭하시고, PKI-->
+                    <!--                        인증 진행을 위해서 “인증서 선택”버튼을 클릭하세요.-->
+                    <!--                    </p>-->
+                </div>
+            </section>
+        </div>
+    </div>
+</main>
+
+<!-- 푸터 copyright 영역  -->
+<footer th:replace="include/iat/footer :: footer"></footer>
+<input type="hidden" id="pkiRegisterPageUrl" th:value="${pkiRegisterPageUrl}">
+<div th:replace="include/jslib :: jslibs"></div>
+<script th:src="@{/resources/js/authentication/pki/pkiLogin.js}"></script>
+
+<div th:include="authentication/pki/pkiPopup :: pkiPopup"></div>
+<input type="hidden" id="whiteList" th:value="${whiteList}">
+
+</body>
+</html>

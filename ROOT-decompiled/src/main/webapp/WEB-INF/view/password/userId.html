@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head th:replace="include/iat/head :: head"></head>
+<!-- 헤더 영역  -->
+<header th:replace="include/iat/header :: header"></header>
+<!-- 컨텐츠 영역(헤더,푸터 제외한 전체)  -->
+<main>
+	<input type="hidden" id="agentId" name="agentId" th:value="${agentId}">
+	<input type="hidden" id="userId" name="userId" th:value="${userId}">
+	<!-- UI Area  -->
+	<div class="mainBox trans">
+		<!-- 원형 심볼  -->
+		<div class="circle-symbol"></div>
+
+		<!-- UI title -->
+		<h1 class="title" th:utext="#{비밀번호분실_타이틀}">비밀번호 분실</h1>
+
+		<!-- Container left, right box -->
+		<div class="content-container">
+			<!-- Left Block -->
+			<section class="leftBox">
+				<!-- 아이디  -->
+				<div class="relative mb5">
+					<input type="text" id="id" name="id" th:placeholder="#{IAT_ID_입력}" placeholder="아이디를 입력하세요."  value=""/>
+					<img src="/resources/img/iat/icon-user.svg" class="icon-id-pw" alt="user icon"/>
+				</div>
+
+				<!-- 이미지 비밀문자 입력  -->
+				<div class="relative mb20">
+					<input type="text" id="captcha" name="captcha" maxlength="12" th:placeholder="#{ID입력_captcha}" placeholder="이미지에 보이는 문자를 입력하세요."/>
+					<img src="/resources/img/iat/icon-pw.svg" class="icon-id-pw" alt="password icon"/>
+				</div>
+
+				<!-- 이미지 비밀문자  -->
+				<div class="relative text_center mb20">
+					<span id="captchaImg" style="width: 180px; height: 60px"></span>
+					<!--						<img class="secret_image mr35" src="/resources/img/iat/secret-string.png" alt=""/>-->
+					<!-- 새로 고침 버튼  -->
+					<input type="button" id="btn-reLoad" value="" class="btn_icon" th:title="#{ID입력_captcha_reload}" title="새로고침"/>
+				</div>
+
+				<div class="flex-h">
+					<!-- 초기 화면 버튼  -->
+					<input type="button" id="btn-cancel" th:value="#{ID입력_취소_버튼}" value="취소" class="btn btn-clr-bluegray flex-item-width2 mt113 wall"/>
+					<input type="button" id="btn-continue" th:value="#{ID입력_계속_버튼}" value="계속" class="btn flex-item-width2 mt113 wall" />
+				</div>
+			</section>
+
+			<!-- Right Block -->
+			<section class="rightBox match-height">
+				<div class="msgBlock">
+					<span class="rect-dot">&#9608;</span>
+					<p th:utext="#{비밀번호찾기_가이드1}"></p>
+<!--					<p>-->
+<!--						시작하려면 통합인증 (SSO) 아이디를 입력해 주시기 바랍니다.-->
+<!--						잊어버린 비밀번호를 재설정할 수 있습니다.-->
+<!--					</p>-->
+				</div>
+			</section>
+		</div>
+	</div>
+</main>
+
+<!-- 푸터 copyright 영역  -->
+<footer th:replace="include/iat/footer :: footer"></footer>
+<div th:replace="include/jslib :: jslibs"></div>
+<script th:src="@{/resources/js/password/userId.js}"></script>
+</body>
+</html>

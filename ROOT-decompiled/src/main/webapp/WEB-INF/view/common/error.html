@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head th:replace="include/iat/head :: head"></head>
+<!-- 헤더 영역  -->
+<header th:replace="include/iat/header :: header"></header>
+<!-- 컨텐츠 영역(헤더,푸터 제외한 전체)  -->
+<main>
+    <!-- UI Area  -->
+    <div class="mainBox trans">
+        <!-- 원형 심볼  -->
+        <div class="circle-symbol"></div>
+
+        <!-- UI title -->
+        <h1 class="title" th:utext="#{에러_타이틀}">오류</h1>
+
+        <!-- Container left, right box -->
+        <div class="content-container">
+            <!-- Left Block -->
+            <section class="leftBox">
+                <form id="form-home">
+                    <input type="hidden" id="agentId" name="agentId" th:value="${agentId}">
+                    <div class="text_center mb20">
+                        <!-- 에러 이미지  -->
+                        <img class="error_img" src="/resources/img/iat/errorpage.png" alt="" />
+                    </div>
+                    <div class="flex-h" th:if="${ERROR_CODE != '000014'}">
+                        <!-- 메인페이지 버튼  -->
+                        <input type="button" id="btn-home" th:value="#{에러_home}" value="메인 페이지" class="btn mt140 wall"/>
+                    </div>
+                </form>
+            </section>
+
+            <!-- Right Block -->
+            <section class="rightBox match-height">
+                <div class="msgBlock">
+                    <span class="rect-dot">&#9608;</span>
+                    <p th:utext="${ERROR_MESSAGE}"></p>
+                    <!--                    <p>서버에 오류가 발생하였습니다.</p>-->
+                </div>
+            </section>
+        </div>
+    </div>
+</main>
+
+<!-- 푸터 copyright 영역  -->
+<footer th:replace="include/iat/footer :: footer"></footer>
+<div th:replace="include/jslib :: jslibs"></div>
+<script th:src="@{/resources/js/common/error.js}"></script>
+</body>
+</html>
